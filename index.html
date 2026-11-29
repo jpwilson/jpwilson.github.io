@@ -177,6 +177,12 @@ body.listing .ico .g{display:block}
 
 <script src="globe.js"></script>
 <script src="trip-map.js"></script>
+<script src="fx.js?v=1"></script>
+<script src="glue.js?v=1"></script>
+<script src="antics.js?v=1"></script>
+<script src="shapes.js?v=1"></script>
+<script src="looks.js?v=1"></script>
+<script src="run.js?v=1"></script>
 <script>
 /* ---------- data ---------- */
 /* s:1 marks a placeholder that the public build hides. seq:1 means the children are in time order and get chained together. */
@@ -298,6 +304,8 @@ const CROSS=[['nerdy','edmond'],['gauntlet','gportfolio'],['evl-work','evl'],['v
   ['pic','ops'],['vidtutor','nerdy'],['comrades','tza'],['jhb','v-jhb']];
 
 /* ---------- vectors ---------- */
+// the module files (fx, glue, antics, shapes, looks, run) register into JPX; every use is guarded, so a missing one only loses its own part
+const JPX=window.JPX||{fx:{},glue:{},ant:{},shapes:[],looks:{}},QS=new URLSearchParams(location.search);
 const {sin,cos,sqrt,PI,max,min,hypot,atan2,abs,random,floor}=Math;
 const norm=v=>{const l=hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -311,7 +319,7 @@ const ortho=m=>{const a=norm([m[0],m[1],m[2]]);let b=[m[3],m[4],m[5]];const d=do
 if(window.HIDE_SAMPLES)(function prune(n){n.kids=n.kids.filter(k=>!k.s);n.kids.forEach(prune)})(DATA);
 const nodes=[],byId=Object.create(null);
 (function walk(n,parent,depth,branch){
-  n.s1=n.s;n.parent=parent;n.depth=depth;n.branch=depth===1?n:branch;n.p=[0,0,0];n.v=[0,0,0];n.lt=[0,0,0];n.a=0;n.rr=0;n.open=false;n.ph=random()*6.28;n.links2=[];n.s=[0,0,0,1];
+  n.s1=n.s;n.parent=parent;n.depth=depth;n.branch=depth===1?n:branch;n.p=[0,0,0];n.v=[0,0,0];n.lt=[0,0,0];n.a=0;n.rr=0;n.open=false;n.ph=random()*6.28;n.links2=[];n.s=[0,0,0,1];n.sq=1;n.sqa=0;
   nodes.push(n);byId[n.id]=n;n.kids.forEach(k=>walk(k,n,depth+1,depth===1?n:branch));
   if(n.seq)n.kids.forEach((k,i)=>{k.prev=n.kids[i-1]||null;k.next=n.kids[i+1]||null});
 })(DATA,null,0,null);
@@ -355,8 +363,9 @@ B.forEach(b=>(function lay(n,ld){
 
 // the top level is seven beads on a string, and the string is tied into a different shape each visit.
 // one point array holds all line work: 0..NP-1 the string, then 7 free bead anchors, then extra segments drawn in pairs
+// str eases toward strT; so is what antics push (beads follow it); sk is draw-only (the glue pulls the line, beads never see it); SP is the projection of str+so+sk
 const NP=140,EX=48,XB=NP+7,NT=XB+EX,DK=110/9e4,dome=(x,y,z=0)=>[x,y,z-(x*x+y*y)*DK];
-const arr=n=>Array.from({length:n},()=>[0,0,0,1]),str=arr(NT),strT=arr(NT),so=arr(NT),SP=arr(NT),set3=(o,p)=>{o[0]=p[0];o[1]=p[1];o[2]=p[2];return o};
+const arr=n=>Array.from({length:n},()=>[0,0,0,1]),str=arr(NT),strT=arr(NT),so=arr(NT),sk=arr(NT),SP=arr(NT),AP=arr(7),set3=(o,p)=>{o[0]=p[0];o[1]=p[1];o[2]=p[2];return o};
 const PL=new Float64Array(64);
 // resample polyline v into strT[o..o+n-1]; snap puts every vertex on a sample so corners stay sharp
 function poly(v,cl,o,n,snap,vi){
@@ -400,24 +409,27 @@ const SHAPES=[
   {name:'heart',closed:1,f:u=>[16*Math.pow(sin(u),3)*15,-(13*cos(u)-5*cos(2*u)-2*cos(3*u)-cos(4*u))*15-20,sin(2*u)*70]},
   {name:'clover',closed:1,f:u=>{const r=170+90*cos(3*u);return[r*cos(u),r*sin(u),sin(3*u)*80]}},
   // a spider web: a straight-sided spiral on 8 spokes, inside an octagon frame
-  {name:'web',flat:1,mk(){const v=[],vi=[],sp=(a,r)=>dome(r*cos(a),r*sin(a));for(let k=0;k<=28;k++)v.push(sp(k*PI/4,32+238*k/28));
+  {name:'web',flat:1,glue:['tent','tent','tent','gum'],mk(){const v=[],vi=[],sp=(a,r)=>dome(r*cos(a),r*sin(a));for(let k=0;k<=28;k++)v.push(sp(k*PI/4,32+238*k/28));
     poly(v,0,0,NP,1,vi);this.ai=[6,9,12,15,18,21,24].map(k=>vi[k]);
     let e=XB;for(let m=0;m<8;m++){const a=m*PI/4;for(const p of [sp(a,0),sp(a,150),sp(a,150),sp(a,295),sp(a,295),sp(a+PI/4,295)])set3(strT[e++],p)}}},
   // a honeycomb: seven flat-top hexes, one bead proud of each cell
-  {name:'honey',closed:1,brk:20,flat:1,ai:[0,1,2,3,4,5,6].map(i=>NP+i),mk(){
+  {name:'honey',closed:1,brk:20,flat:1,glue:['cell','cell','cell','goo'],ai:[0,1,2,3,4,5,6].map(i=>NP+i),mk(){
     for(let h=0;h<7;h++){const a=PI/6+PI/3*(h-1),d=h?95*sqrt(3):0,X=d*cos(a),Y=d*sin(a);
       for(let j=0;j<20;j++){const q=j<19?j:0,s=floor(q/3),f=q%3/3,a0=s*PI/3,a1=a0+PI/3;
         set3(strT[h*20+j],dome(X+95*(cos(a0)+(cos(a1)-cos(a0))*f),Y+95*(sin(a0)+(sin(a1)-sin(a0))*f)))}
       set3(strT[NP+h],dome(X,Y,40))}}},
   // the snake game, played for real
-  {name:'snake',flat:1,live:1,ai:[0,1,2,3,4,5,6].map(i=>8+i*21),tick:snTick,mk(){snInit();
+  {name:'snake',flat:1,snake:1,move:1,ai:[0,1,2,3,4,5,6].map(i=>8+i*21),tick:snTick,mk(){snInit();
     const C=[-1,-1,1,-1,1,1,-1,1],z=-2*288*288*SK;for(let k=0;k<8;k++)set3(strT[XB+k],[C[(k+1>>1)%4*2]*288,C[(k+1>>1)%4*2+1]*288,z])}},
 ];
-let shape=0,AI=[],shapeT=0,born=0;
+// shapes.js adds more; a malformed one, or one with a name already taken, is left out
+for(const S of JPX.shapes)if(S&&typeof S.name==='string'&&(typeof S.f==='function'||typeof S.mk==='function')&&!SHAPES.some(o=>o.name===S.name))SHAPES.push(S);
+let shape=0,AI=[],shapeT=0,born=0,recent=[];
 function setShape(i){shape=(i%SHAPES.length+SHAPES.length)%SHAPES.length;const S=SHAPES[shape];endAntic();
   for(const p of strT)p[0]=p[1]=p[2]=0;
-  if(S.mk)S.mk();else for(let j=0;j<NP;j++)set3(strT[j],S.f(j/(S.closed?NP:NP-1)*2*PI));
+  try{if(S.mk)S.mk();else for(let j=0;j<NP;j++)set3(strT[j],S.f(j/(S.closed?NP:NP-1)*2*PI))}catch(e){if(shape){console.error(e);setShape(0);return}}
   AI=S.ai||B.map((b,i)=>S.closed?floor((i+.5)/B.length*NP):floor(6+i/(B.length-1)*(NP-13)));shapeT=t;
+  if(recent[recent.length-1]!==shape){recent.push(shape);if(recent.length>3)recent.shift()}
   if(!born){born=1;for(let j=0;j<NT;j++)for(let i=0;i<3;i++)str[j][i]=strT[j][i]*.2}}
 B.forEach((b,i)=>b.i=i);
 
@@ -425,9 +437,14 @@ const cv=document.getElementById('c'),ctx=cv.getContext('2d'),card=document.getE
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R0=()=>mul(axisAngle([1,0,0],-.3),axisAngle([0,1,0],.45));
 let W=0,H=0,dpr=1,phone=false,col={},Rm=R0(),cam={z:1,uz:1},cx=0,cy=0,active=null,focus=null,hover=null,aim=false,spin=[0,0],idle=0;
-let pulse=null,bursts=[],lit=new Map(),labelRects=[],t=0,strA=1,antic=null,nextAntic=260,lastK='',PLAY=null;
+let pulse=null,bursts=[],lit=new Map(),labelRects=[],t=0,strA=1,antic=null,nextAntic=260,lastK='',PLAY=null,PLAYB=null,calm=0;
+// the detail-view look: ?look=<name>, else the registered look marked def:1, else none (today's drawing); never on Earth
+const LOOK=(()=>{const L=JPX.looks,q=QS.get('look');if(q&&Object.hasOwn(L,q))return L[q];const k=Object.keys(L).find(k=>L[k]&&L[k].def);return k?L[k]:null})();
+const lookOn=()=>focus&&focus!==byId.earth?LOOK:null;
+// on the home view, left alone for CALM frames (?calm=<seconds>, default 45), the string reties itself into another shape
+const CALM=(()=>{const c=+QS.get('calm');return c>0&&c<=3600?Math.round(c*60):2700})(),FIXED=QS.has('shape')||QS.has('play');
 const CAMD=1150,WHITE='#ffffff';
-let bgNow=WHITE,flood=null,inkCss='';
+let bgNow=WHITE,flood=null,inkCss='',paper=WHITE;
 const lum=h=>{const v=parseInt(h.slice(1),16);return(.299*(v>>16&255)+.587*(v>>8&255)+.114*(v&255))/255};
 function setBg(c,at){const cur=flood?flood.to:bgNow;if(c===cur)return;if(flood)bgNow=flood.to;flood={to:c,x:at[0],y:at[1],t0:performance.now()};fav(c)}
 // the tab icon: bold JP on a rounded square; inside a branch it takes that branch's colour, at home (WHITE) it steps through the seven (see step)
@@ -465,88 +482,31 @@ const pjx=(x,y,z,o)=>{const qx=Rm[0]*x+Rm[1]*y+Rm[2]*z,qy=Rm[3]*x+Rm[4]*y+Rm[5]*
 const BP=[0,0,0],bpos=(i,o=BP)=>{const j=AI[i],a=str[j],s=so[j];o[0]=a[0]+s[0];o[1]=a[1]+s[1];o[2]=a[2]+s[2];return o};
 const beadPos=b=>bpos(b.i);
 /* ---------- antics ---------- */
-// now and then a ball gets up to something. ANT[k]={w,len,ok(S),start(a),tg(a,n,tg,f) edits a target,fr(a,f) per frame (may write so[]),draw(a,f,ink),hide(a,f)}
+// now and then a ball gets up to something. The antics themselves live in antics.js (home) and run.js (the running branch).
+// shared helpers: ez eases 0..1, upw() is screen-up in model space, gap(i,j) is the unit direction d and distance l from bead i to bead j,
+// nb(i) is bead i's neighbour on the string, push(tg,d,x) adds d*x to tg, ring(n,d) is an impact on node n travelling along model-space direction d
 const ANT=Object.create(null),ez=x=>x<=0?0:x>=1?1:x*x*(3-2*x),UPV=[0,0,0],upw=()=>{UPV[0]=-Rm[3];UPV[1]=-Rm[4];UPV[2]=-Rm[5];return UPV};
 const B1=[0,0,0],B2=[0,0,0],gap=(i,j)=>{const p=bpos(i,B1),q=bpos(j,B2),d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=hypot(d[0],d[1],d[2])||1;return{d:d.map(x=>x/l),l}};
-const nb=i=>i+1<B.length?i+1:SHAPES[shape].closed?0:i-1,ring=n=>bursts.push({n,t0:performance.now(),ink:1});
+const nb=i=>i+1<B.length?i+1:SHAPES[shape].closed?0:i-1;
+const ring=(n,d)=>{if(!JPX.fx.hit)return;let dx=0,dy=0;if(d){dx=Rm[0]*d[0]+Rm[1]*d[1]+Rm[2]*d[2];dy=Rm[3]*d[0]+Rm[4]*d[1]+Rm[5]*d[2];const l=hypot(dx,dy)||1;dx/=l;dy/=l}
+  JPX.fx.hit(n.s[0],n.s[1],dx,dy,col[hueOf(n)]||'#888888',n.r||12,n)};
 const push=(tg,d,x)=>{tg[0]+=d[0]*x;tg[1]+=d[1]*x;tg[2]+=d[2]*x};
 const font=(w,px)=>ctx.font=`${w} ${px}px "Familjen Grotesk","Helvetica Neue",Arial,sans-serif`;
-ANT.escape={w:2,len:95,ok:()=>1,
-  start(a){const c=nodes.filter(n=>visible(n)&&n!==active&&n!==focus&&n!==hover&&!(n.open&&n.kids.length));if(!c.length)return false;a.n=c[floor(random()*c.length)]},
-  tg(a,n,tg){if(n!==a.n)return;const d=norm(hypot(tg[0],tg[1],tg[2])>20?tg:[.4,-1,.3]),k=95+sin(t*.6)*14;tg[0]+=d[0]*k+sin(t*.9)*9;tg[1]+=d[1]*k+cos(t*1.1)*9;tg[2]+=d[2]*k}};
-// one ball rolls into the next, which knocks the next, down the line; the last one flies off and comes back
-const CT=k=>44+k*14;
-ANT.chain={w:1,len:190,ok:S=>!S.live,
-  start(a){const n=B.length,s=SHAPES[shape].closed?floor(random()*n):0;a.o=B.map((_,k)=>(s+k)%n);a.d=[];a.g=[];
-    for(let k=0;k<n-1;k++){const r=gap(a.o[k],a.o[k+1]);a.d.push(r.d);a.g.push(max(0,r.l-52))}a.d.push(a.d[n-2]);a.g.push(120)},
-  tg(a,n,tg,f){if(n.depth!==1)return;const k=a.o.indexOf(n.i),g=a.g[k],L=B.length-1;let x=0;
-    if(k===0)x=f<30?-70*ez(f/30):f<CT(0)?-70+(g+70)*((f-30)/14)**2:f<CT(0)+22?g:g*(1-ez((f-CT(0)-22)/28));
-    else if(k<L){const u=f-CT(k-1);x=u<0?0:u<14?g*u/14:u<36?g:g*(1-ez((u-36)/28))}
-    else{const u=f-CT(L-1);x=u<0?0:u<14?g*(1-(1-u/14)**2):g*(1-ez((u-14)/24))}
-    if(x){push(tg,a.d[k],x);n.kk=.24}},
-  fr(a,f){for(let k=0;k<B.length-1;k++)if(f===CT(k)){const m=B[a.o[k+1]];ring(m);push(m.v,a.d[k],7)}}};
-// one ball winds up and smashes its neighbour to bits; the bits lie there a moment, then fly back together
-const SH=Array.from({length:14},()=>({x:0,y:0,vx:0,vy:0,a:0,va:0,s:0,ox:0,oy:0,lx:0,ly:0}));
-ANT.crumble={w:1,len:170,ok:()=>1,
-  start(a){a.i=floor(random()*B.length);a.j=nb(a.i);const r=gap(a.i,a.j);a.d=r.d;a.g=max(0,r.l-50);const c=col[hueOf(B[a.j])]||'#888888';a.c1=c;a.c2=mix(c,'#000000',.3,1);a.c3=mix(c,'#ffffff',.45,1)},
-  tg(a,n,tg,f){if(n.depth!==1||n.i!==a.i)return;const x=f<28?-80*ez(f/28):f<40?-80+(a.g+80)*((f-28)/12)**2:f<58?a.g:a.g*(1-ez((f-58)/30));push(tg,a.d,x);n.kk=.25},
-  fr(a,f){const b=B[a.j],[bx,by]=b.s;
-    if(f===40){ring(b);a.fl=by+70;const sc=b.s[3];
-      SH.forEach((s,k)=>{const an=-PI/2+(k/13-.5)*3+(random()-.5)*.4,sp=4+random()*6;s.ox=cos(an)*b.r*.45;s.oy=sin(an)*b.r*.45;s.x=bx+s.ox;s.y=by+s.oy;
-        s.vx=cos(an)*sp*.55;s.vy=sin(an)*sp-4;s.a=random()*6.3;s.va=(random()-.5)*.5;s.s=(10+random()*7)*sc})}
-    if(f>40&&f<122)for(const s of SH){s.vy+=.5;s.x+=s.vx;s.y+=s.vy;s.a+=s.va;if(s.y>a.fl){s.y=a.fl;s.vy*=-.4;s.vx*=.6;s.va*=.5}}
-    if(f===122)for(const s of SH){s.lx=s.x;s.ly=s.y}
-    if(f>122&&f<=140){const u=((f-122)/18)**2;for(const s of SH){s.x=s.lx+(bx+s.ox-s.lx)*u;s.y=s.ly+(by+s.oy-s.ly)*u-sin(PI*u)*40;s.a+=.3}}
-    if(f===140){b.rr*=1.35;ring(b)}},
-  hide:(a,f)=>f>=40&&f<140?B[a.j]:null,
-  draw(a,f,ink){if(f<40||f>=140)return;ctx.lineJoin='round';
-    for(const s of SH){const p=k=>[s.x+cos(s.a+k)*s.s,s.y+sin(s.a+k)*s.s],p0=p(0),p1=p(2.2),p2=p(4.3),m=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2];
-      ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.lineTo(m[0],m[1]);ctx.closePath();ctx.fillStyle=a.c3;ctx.fill();
-      ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(m[0],m[1]);ctx.lineTo(p2[0],p2[1]);ctx.closePath();ctx.fillStyle=a.c2;ctx.fill();
-      ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.closePath();ctx.strokeStyle=ink;ctx.lineWidth=1.3;ctx.stroke()}}};
-// a ball grows hands and tries to tie the two ends of the string together; it can't quite, and the string whips back
-ANT.tie={w:1,len:290,ok:S=>!S.closed&&!S.brk&&!S.live,
-  start(a){let h=0;for(let i=1;i<B.length;i++)if(AI[i]<AI[h])h=i;a.h=h;const A=str[0],Z=str[NP-1];a.V=[Z[0]-A[0],Z[1]-A[1],Z[2]-A[2]];a.D=[0,0,0];a.p=0},
-  fr(a,f){const p=f<45?0:f<170?.85*ez((f-45)/125):.85;
-    if(f<215){a.p=p+(f>=160?sin(f*1.9)*.014:0);for(let i=0;i<3;i++)a.D[i]=a.V[i]*a.p;
-      for(let j=0;j<35;j++){const w=(1-j/35)**2;for(let i=0;i<3;i++)so[j][i]=a.D[i]*w}}
-    if(f===215){const b=B[a.h];for(let i=0;i<3;i++)b.v[i]-=a.V[i]*.07}},
-  tg(a,n,tg,f){if(n.depth!==1||n.i!==a.h||f>=215)return;push(tg,a.D,.92-(AI[a.h]<35?(1-AI[a.h]/35)**2:0));n.kk=.2},
-  draw(a,f,ink){const b=B[a.h],[x,y]=b.s,r=b.r,g=f<30?ez(f/30):f<225?1:1-ez((f-225)/40);if(g<=0)return;
-    const e0=SP[0],e1=SP[NP-1];let h1x,h1y,h2x,h2y;
-    if(f<215){const d=hypot(e0[0]-x,e0[1]-y)||1,u=f<30?0:ez((f-30)/15),rx=x+(e0[0]-x)/d*(r+22)*g,ry=y+(e0[1]-y)/d*(r+22)*g+6*g;
-      h1x=rx+(e0[0]-rx)*u;h1y=ry+(e0[1]-ry)*u;
-      const d2=hypot(e1[0]-x,e1[1]-y)||1,L=min(d2,(r+22)*g+(f<45?0:110*ez((f-45)/110))),tr=f>=160?sin(f*2.3)*3:0;
-      h2x=x+(e1[0]-x)/d2*L+tr;h2y=y+(e1[1]-y)/d2*L-tr}
-    else{const q=(r+18+30*g);h1x=x+cos(PI+.6+sin(f*.55)*1.2)*q;h1y=y+sin(PI+.6+sin(f*.55)*1.2)*q;h2x=x+cos(-.6+sin(f*.6+1)*1.2)*q;h2y=y+sin(-.6+sin(f*.6+1)*1.2)*q}
-    const arm=(hx,hy,bend)=>{const dx=hx-x,dy=hy-y,l=hypot(dx,dy)||1,sx=x+dx/l*r*.85,sy=y+dy/l*r*.85,mx=(sx+hx)/2-dy/l*bend,my=(sy+hy)/2+dx/l*bend;
-      ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(mx,my,hx,hy);ctx.strokeStyle=ink;ctx.lineWidth=3.5;ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';
-      ctx.beginPath();ctx.arc(hx,hy,7.5*max(.4,g),0,6.2832);ctx.fillStyle='#ffffff';ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.stroke()};
-    arm(h1x,h1y,12);arm(h2x,h2y,-12)}};
-// a stadium wave down the line of beads, and back again
-const hop=u=>u>0&&u<30?sin(PI*u/30)*85:0;
-ANT.ripple={w:1,len:150,ok:()=>1,
-  tg(a,n,tg,f){if(n.depth!==1)return;const h=hop(f-n.i*8)+hop(f-66-(B.length-1-n.i)*8);if(h){push(tg,upw(),h);n.kk=.2}}};
-// one ball nods off; its neighbour rolls over and nudges it awake
-ANT.doze={w:1,len:175,ok:()=>1,
-  start(a){a.i=floor(random()*B.length);a.j=nb(a.i);const r=gap(a.j,a.i);a.d=r.d;a.g=max(0,r.l-52)},
-  tg(a,n,tg,f){if(n.depth!==1)return;
-    if(n.i===a.i){const U=upw(),s=f<110?-55*ez(f/25)+sin(f*.11)*4:f<128?60*sin(PI*(f-110)/18):0;push(tg,U,s);n.kk=f<110?.08:.25}
-    else if(n.i===a.j){const x=f<80?0:f<110?a.g*((f-80)/30)**2:f<118?a.g:a.g*(1-ez((f-118)/30));if(x){push(tg,a.d,x);n.kk=.2}}},
-  fr(a,f){if(f===110){const b=B[a.i];ring(b);push(b.v,upw(),9)}},
-  draw(a,f,ink){const b=B[a.i],[x,y]=b.s,r=b.r;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
-    const txt=(s,X,Y,px,al)=>{font(700,px);ctx.lineWidth=4;ctx.strokeStyle=rgba('#ffffff',al);ctx.strokeText(s,X,Y);ctx.fillStyle=rgba(ink,al);ctx.fillText(s,X,Y)};
-    if(f<110)for(let g=0;g<4;g++){const u=f-(8+g*24);if(u>0&&u<64)txt('z',x+r*.7+u*.6+sin(u*.13)*7,y-r*.7-u*1.2,24+u*.4,min(1,u/5,(64-u)/12))}
-    else if(f<160){const u=f-110;txt('!',x,y-r-22-min(u,8)*1.5,40*(1+.5*max(0,1-u/8)),u<38?1:(50-u)/12)}}};
-const AK=Object.keys(ANT);
-function startAntic(k){const S=SHAPES[shape];if(k&&!(focus?k==='escape':ANT[k].ok(S)))k=null;
-  if(!k){const ks=focus?['escape']:AK.filter(x=>x!==lastK&&ANT[x].ok(S));let w=0;for(const x of ks)w+=ANT[x].w;let r=random()*w;k=ks.find(x=>(r-=ANT[x].w)<0)||ks[0]}
-  if(!k)return;const a={k,A:ANT[k],t0:t,fo:focus};if(a.A.start&&a.A.start(a)===false){nextAntic=60;return}antic=a;lastK=k}
-function endAntic(){if(!antic)return;antic=null;nextAntic=PLAY?120:240+random()*300}
-{const q=new URLSearchParams(location.search),qs=SHAPES.findIndex(s=>s.name===q.get('shape')),qp=q.get('play')||'';
+Object.assign(ANT,JPX.ant);
+const AK=Object.keys(ANT).filter(k=>ANT[k]&&ANT[k].len>0);
+// where an antic may play: at:'home' (the default) on the home view, 'any' anywhere, a branch id only with that branch open; then ok(S) with the home shape
+const antOk=(k,S)=>{const A=ANT[k],at=A.at||'home';return(at==='any'||at===(focus?focus.id:'home'))&&(!A.ok||!!A.ok(S))};
+function startAntic(k){const S=SHAPES[shape];if(k&&!antOk(k,S))k=null;
+  if(!k){let ks=AK.filter(x=>x!==lastK&&antOk(x,S));if(!ks.length)ks=AK.filter(x=>antOk(x,S));let w=0;for(const x of ks)w+=ANT[x].w||1;let r=random()*w;k=ks.find(x=>(r-=ANT[x].w||1)<0)||ks[0]}
+  if(!k){nextAntic=120;return}const a={k,A:ANT[k],t0:t,fo:focus};if(a.A.start&&a.A.start(a)===false){nextAntic=60;return}antic=a;lastK=k}
+function endAntic(){if(!antic)return;const a=antic;antic=null;nextAntic=PLAY?120:240+random()*300;if(a.A.end)a.A.end(a)}
+// ?shape= picks the shape; ?play= repeats one antic (a branch antic opens its branch first, see the hash handling at the end)
+{const qs=SHAPES.findIndex(s=>s.name===QS.get('shape')),qp=QS.get('play')||'';
   if(qs>=0)setShape(qs);else{let last=-1;try{last=+localStorage.getItem('jpw-shape')}catch(e){}let i=floor(random()*SHAPES.length);if(i===last)i=(i+1)%SHAPES.length;setShape(i);try{localStorage.setItem('jpw-shape',i)}catch(e){}}
-  if(!reduce&&Object.hasOwn(ANT,qp)){if(!ANT[qp].ok(SHAPES[shape])&&qs<0)setShape(SHAPES.findIndex(s=>s.name==='spring'));if(ANT[qp].ok(SHAPES[shape])){PLAY=qp;nextAntic=90}}}
-window.play=k=>{k=String(k);if(reduce||!Object.hasOwn(ANT,k)||!(focus?k==='escape':ANT[k].ok(SHAPES[shape])))return false;endAntic();startAntic(k);return!!antic};
+  if(!reduce&&Object.hasOwn(ANT,qp)){const A=ANT[qp],at=A.at||'home';
+    if(at==='home'||at==='any'){if(!antOk(qp,SHAPES[shape])&&qs<0)setShape(SHAPES.findIndex(s=>s.name==='spring'));if(antOk(qp,SHAPES[shape])){PLAY=qp;nextAntic=90}}
+    else if(byId[at]&&byId[at].depth===1){PLAY=qp;PLAYB=byId[at];nextAntic=90}}}
+window.play=k=>{k=String(k);if(reduce||!Object.hasOwn(ANT,k)||!antOk(k,SHAPES[shape]))return false;endAntic();startAntic(k);return!!antic};
 
 /* ---------- selecting ---------- */
 function setHash(id){try{history.replaceState(null,'','#'+id)}catch(e){}}
@@ -560,7 +520,7 @@ function go(n,opt){
   const arrive=()=>{
     if(n.kids.length&&n.depth>=2)n.open=same?!n.open:true;
     const keep=new Set(chain(n));nodes.forEach(m=>{if(m.open&&m.depth>=2&&!keep.has(m))m.open=false});
-    bursts.push({n,t0:performance.now()});setBg(col[hueVar(n)],[n.s[0],n.s[1]]);kick(n);
+    const lk=lookOn();if(lk&&lk.arrive)lk.arrive(n);else bursts.push({n,t0:performance.now()});setBg(col[hueVar(n)],[n.s[0],n.s[1]]);kick(n);
   };
   render();aim=n.depth>=2;spin=[0,0];
   let from=prev;while(from&&inBranch&&!visible(from)&&from!==focus)from=from.parent;
@@ -578,7 +538,7 @@ function clear(){
   selectTripView(null);pulse=null;
   setBg(WHITE,active&&active!==root?[active.s[0],active.s[1]]:[cx,cy]);active=null;focus=null;aim=false;card.hidden=true;nodes.forEach(m=>m.open=false);setHash('');
 }
-function reset(){tuck(true);clear();Rm=R0();cam.uz=1;spin=[0,0];setShape(shape+1);try{localStorage.setItem('jpw-shape',shape)}catch(e){}if(!reduce)for(const b of B)for(let i=0;i<3;i++)b.v[i]+=(random()-.5)*26}
+function reset(){tuck(true);clear();Rm=R0();cam.uz=1;spin=[0,0];calm=0;setShape(shape+1);try{localStorage.setItem('jpw-shape',shape)}catch(e){}if(!reduce)for(const b of B)for(let i=0;i<3;i++)b.v[i]+=(random()-.5)*26}
 
 /* ---------- card ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -680,13 +640,17 @@ function up(e){
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{hover=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomView(Math.exp(-e.deltaY*.0015));idle=0},{passive:false});
+// the calm count (see step): a press or a key starts it again, any pointer movement or wheel keeps it at least 3s from a shape change
+const settle=()=>{calm=min(calm,max(0,CALM-180))};
+addEventListener('pointermove',settle,{passive:true});addEventListener('wheel',settle,{passive:true});
+addEventListener('pointerdown',()=>{calm=0});addEventListener('keydown',()=>{calm=0});
 
 /* ---------- frame ---------- */
 function zoomView(factor){
   if(tripView)zoomTrip(factor);else cam.uz=max(.6,min(2.4,cam.uz*factor));
 }
 function step(){
-  t++;idle++;if(!reduce&&!focus&&t%600===0){favI++;fav(WHITE)}
+  t++;idle++;if(JPX.fx.step)JPX.fx.step();if(!reduce&&!focus&&t%600===0){favI++;fav(WHITE)}
   if(!down){
     if(aim&&active&&active.depth>=2){
       const v=norm(rot(Rm,active.lt)),f=norm(phone?[.25,-.86,.44]:[.84,-.36,.4]),ax=cross(v,f),l=hypot(ax[0],ax[1],ax[2]),g=atan2(l,dot(v,f));
@@ -695,20 +659,23 @@ function step(){
     else if(!reduce&&idle>90&&!hover&&!(active&&active.depth>=2)){
       // flat shapes never spin edge-on: they rock about half a radian either side of facing you, and ease back after a drag
       if(SHAPES[shape].flat&&!focus){const c=x=>max(-.004,min(.004,x)),yw=atan2(Rm[2],Rm[8]),pt=atan2(Rm[5],Rm[8]);
-        Rm=mul(axisAngle([0,1,0],c(((SHAPES[shape].live?.3:.5)*sin(t*.004)-yw)*.03)),mul(axisAngle([1,0,0],c((pt-.3)*.03)),Rm))}
+        Rm=mul(axisAngle([0,1,0],c(((SHAPES[shape].snake?.3:.5)*sin(t*.004)-yw)*.03)),mul(axisAngle([1,0,0],c((pt-.3)*.03)),Rm))}
       else Rm=mul(axisAngle([0,1,0],.0022),Rm)}
   }
   if(t%200===0)Rm=ortho(Rm);
   const[tx,ty]=centerT();cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;
   cam.z+=(fit()*cam.uz*(active&&active.depth>=4?.8:1)-cam.z)*.1;
-  const S=SHAPES[shape];if(S.live&&!(reduce||hover||down||ptrs.size||antic||focus))S.tick();
-  const ek=S.live&&t-shapeT>60?.3:.07;
-  for(let j=0;j<NT;j++){const a=str[j],b=strT[j],o=so[j];for(let i=0;i<3;i++){a[i]+=(b[i]-a[i])*ek;o[i]*=.86}}
+  // a moving shape (move:1) rewrites strT in tick(); it holds still while you hover or press, during an antic, and under reduced motion
+  const S=SHAPES[shape];if(S.move&&S.tick&&!(reduce||hover||down||ptrs.size||antic||focus))S.tick();
+  const ek=S.move&&t-shapeT>60?.3:.07;
+  for(let j=0;j<NT;j++){const a=str[j],b=strT[j],o=so[j],k=sk[j];for(let i=0;i<3;i++){a[i]+=(b[i]-a[i])*ek;o[i]*=.86;k[i]*=.86}}
   strA+=((focus?0:1)-strA)*.12;
   // now and then a ball gets up to something (see antics); never while you are using the page
   const busy=down||hover||pulse||ptrs.size>0;
   if(antic&&(busy||focus!==antic.fo||t-antic.t0>antic.A.len))endAntic();
   if(!antic){if(nextAntic>0)nextAntic--;else if(!reduce&&!busy&&(idle>120||PLAY))startAntic(PLAY)}
+  // left alone on the home view for CALM frames, with no antic due within a second, the string ties itself into another shape
+  if(!reduce&&!FIXED&&!focus&&!busy&&!flood&&!cardOpen()&&sheet.hidden&&find.hidden&&!document.hidden){if(++calm>=CALM&&!antic&&nextAntic>60)autoShape()}else calm=0;
   const AF=antic&&antic.A,af=antic?t-antic.t0:0;if(AF&&AF.fr)AF.fr(antic,af);
   for(const n of nodes){
     if(!n.depth)continue;
@@ -718,15 +685,19 @@ function step(){
     else if(v||n===focus)tg=n===focus?[0,0,0]:n.lt;
     else{let p=n.parent;while(p&&p!==focus&&!visible(p))p=p.parent;tg=p?p.p:[0,0,0]}
     if(v&&!reduce){
-      tg=[tg[0]+sin(t*.011+n.ph)*5,tg[1]+cos(t*.009+n.ph*1.7)*5,tg[2]+sin(t*.008+n.ph*2.3)*5];n.kk=S.live&&!focus?.22:.055;
+      tg=[tg[0]+sin(t*.011+n.ph)*5,tg[1]+cos(t*.009+n.ph*1.7)*5,tg[2]+sin(t*.008+n.ph*2.3)*5];n.kk=S.move&&!focus?.22:.055;
       if(AF)AF.tg&&AF.tg(antic,n,tg,af);
       for(let i=0;i<3;i++){n.v[i]=(n.v[i]+(tg[i]-n.p[i])*n.kk)*.83;n.p[i]+=n.v[i]}
     }else for(let i=0;i<3;i++){n.v[i]=0;n.p[i]+=(tg[i]-n.p[i])*.16}
     n.s=proj(n.p);n.f=.55+.45*max(0,min(1,(n.s[2]+300)/600));
     const ld=focus?n.depth-1:0,rt=n===byId.earth&&focus===n?65:!focus?25:n===focus?27:ld===1?14:ld===2?9.5:8;n.rr+=(rt-n.rr)*.15;
+    if(JPX.fx.squash)JPX.fx.squash(n);
   }
+  if(!focus&&JPX.glue.step)JPX.glue.step();
   if(focus===byId.earth&&!tripView)relaxPlaces();
 }
+function autoShape(){let i=shape;for(let k=0;k<50&&(i===shape||recent.includes(i));k++)i=floor(random()*SHAPES.length);
+  setShape(i);if(!reduce)for(const b of B)for(let k=0;k<3;k++)b.v[k]+=(random()-.5)*16;nextAntic=max(nextAntic,240);calm=0;try{localStorage.setItem('jpw-shape',shape)}catch(e){}}
 const rgba=(hex,a)=>{const v=parseInt(hex.slice(1),16);return`rgba(${v>>16&255},${v>>8&255},${v&255},${max(0,min(1,a))})`};
 const mix=(hex,to,k,al)=>{const a=parseInt(hex.slice(1),16),b=parseInt(to.slice(1),16),c=i=>Math.round((a>>i&255)*(1-k)+(b>>i&255)*k);return`rgba(${c(16)},${c(8)},${c(0)},${max(0,min(1,al))})`};
 function ball(x,y,r,hex,al){
@@ -751,42 +722,55 @@ function draw(){
     ctx.beginPath();ctx.arc(flood.x,flood.y,hypot(max(flood.x,W-flood.x),max(flood.y,H-flood.y))*e+1,0,6.2832);ctx.fillStyle=flood.to;ctx.fill();
     if(e>.45)bg=flood.to;if(p>=1){bgNow=flood.to;flood=null;document.body.style.background=bgNow}}
   const ink=lum(bg)<.4?'#f6f3ec':'#141414';
-  if(ink!==inkCss){inkCss=ink;document.documentElement.style.setProperty('--ink',ink);document.documentElement.style.setProperty('--paper',bg)}
+  paper=bg;if(ink!==inkCss){inkCss=ink;document.documentElement.style.setProperty('--ink',ink);document.documentElement.style.setProperty('--paper',bg)}
   if(tripView){drawTripMap(now,ink);return}
   const onPath=new Set(active&&active!==root?chain(active).slice(1):[]);
   // the string the beads sit on
-  const S=SHAPES[shape],hid=antic&&antic.A.hide?antic.A.hide(antic,t-antic.t0):null;
-  for(let j=0;j<NT;j++){const a=str[j],o=so[j];pjx(a[0]+o[0],a[1]+o[1],a[2]+o[2],SP[j])}
-  if(strA>.02){const sa=strA*(S.live&&SN.over&&floor(SN.over/12)%2?.12:1);ctx.beginPath();
+  const S=SHAPES[shape],hid=antic&&antic.A.hide?antic.A.hide(antic,t-antic.t0):null,LK=lookOn();
+  for(let j=0;j<NT;j++){const a=str[j],o=so[j],k=sk[j];pjx(a[0]+o[0]+k[0],a[1]+o[1]+k[1],a[2]+o[2]+k[2],SP[j])}
+  // AP[i]: bead i's raw anchor on screen (str+so, never the glue's draw-only sk)
+  for(let i=0;i<B.length;i++){const p=bpos(i);pjx(p[0],p[1],p[2],AP[i])}
+  if(strA>.02){const sa=strA*(S.snake&&SN.over&&floor(SN.over/12)%2?.12:1);ctx.beginPath();
     for(let j=0;j<NP;j++){const q=SP[j];j&&!(S.brk&&j%S.brk===0)?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}if(S.closed&&!S.brk)ctx.closePath();
-    ctx.strokeStyle=rgba(ink,.55*sa);ctx.lineWidth=S.live?4:1.6;ctx.lineJoin=ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';ctx.beginPath();
+    ctx.strokeStyle=rgba(ink,.55*sa);ctx.lineWidth=S.snake?4:1.6;ctx.lineJoin=ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt';ctx.beginPath();
     for(let j=XB;j<NT;j+=2){const a=SP[j],b=SP[j+1];if(hypot(a[0]-b[0],a[1]-b[1])>=2){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}}
     ctx.lineWidth=1.6;ctx.stroke();
-    if(S.live)snDraw(ink,sa);
-    for(const b of B){const q=SP[AI[b.i]];if(b!==hid&&hypot(q[0]-b.s[0],q[1]-b.s[1])>3){ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(b.s[0],b.s[1]);ctx.strokeStyle=rgba(ink,.55*strA);ctx.lineWidth=1.2;ctx.stroke()}}}
+    if(S.snake)snDraw(ink,sa);
+    if(JPX.glue.draw)for(const b of B)if(b!==hid)JPX.glue.draw(b,AP[b.i][0],AP[b.i][1],ink,strA)}
   const edges=front=>{
     for(const n of nodes){
       if(n.a>.5)for(const m of n.links2){if(n.id>m.id||m.a<.5)continue;if(!(n===active||m===active||n===hover||m===hover))continue;const c=proj(ctrl(n,m));if((c[2]>=0)!==front)continue;
+        if(LK&&LK.cross){LK.cross(n,m,c,front);continue}
         ctx.beginPath();ctx.moveTo(n.s[0],n.s[1]);ctx.quadraticCurveTo(c[0],c[1],m.s[0],m.s[1]);ctx.setLineDash([1,6]);ctx.lineCap='round';ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);ctx.lineCap='butt'}
-      if(n.branch!==byId.earth&&n.prev&&n.a>.05&&n.prev.a>.05&&(((n.s[2]+n.prev.s[2])/2>=0)===front)){ctx.beginPath();ctx.moveTo(n.prev.s[0],n.prev.s[1]);ctx.lineTo(n.s[0],n.s[1]);ctx.setLineDash([2,5]);ctx.strokeStyle=rgba(ink,.6*min(n.a,n.prev.a));ctx.lineWidth=1.4;ctx.stroke();ctx.setLineDash([])}
+      if(n.branch!==byId.earth&&n.prev&&n.a>.05&&n.prev.a>.05&&(((n.s[2]+n.prev.s[2])/2>=0)===front)){if(LK&&LK.seq)LK.seq(n,front);else{ctx.beginPath();ctx.moveTo(n.prev.s[0],n.prev.s[1]);ctx.lineTo(n.s[0],n.s[1]);ctx.setLineDash([2,5]);ctx.strokeStyle=rgba(ink,.6*min(n.a,n.prev.a));ctx.lineWidth=1.4;ctx.stroke();ctx.setLineDash([])}}
       if(n.depth<2||n.a<.03)continue;const linkFrom=n.branch===byId.earth&&n.parent.seq&&n.prev&&n.prev.a>.2?n.prev:n.parent,a=linkFrom.s,b=n.s;if(((a[2]+b[2])/2>=0)!==front)continue;
       if(n.parent===byId.earth)continue;
-      const trail=onPath.has(n),f=(n.f+n.parent.f)/2;ctx.beginPath();ctx.moveTo(a[0],a[1]);
+      // lk: the flash left on a link the pulse just ran along, 1 fading to 0 over 1.1s
+      const trail=onPath.has(n),f=(n.f+n.parent.f)/2,L=lit.get(n);let lk=0;if(L&&now>L.t){lk=1-(now-L.t)/1100;if(lk<=0){lit.delete(n);lk=0}}
+      if(LK&&LK.link){LK.link(n,a,b,trail,front,lk);continue}
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);
       if(n.branch===byId.earth){const dx=b[0]-a[0],dy=b[1]-a[1];ctx.quadraticCurveTo((a[0]+b[0])/2-dy*.10,(a[1]+b[1])/2+dx*.10,b[0],b[1])}else ctx.lineTo(b[0],b[1]);
       ctx.strokeStyle=trail?rgba(ink,n.a):rgba(ink,.3*n.a*f);ctx.lineWidth=trail?2.4:1;ctx.stroke();
-      const L=lit.get(n);if(L&&now>L.t){const k=1-(now-L.t)/1100;if(k<=0)lit.delete(n);else{ctx.strokeStyle=rgba(ink,k);ctx.lineWidth=1+4*k;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}}
+      if(lk){ctx.strokeStyle=rgba(ink,lk);ctx.lineWidth=1+4*lk;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}
   };
   const dots=list=>{for(const n of list){
     const[x,y,,sc]=n.s,on=onPath.has(n),hot=n===hover||n===active,r=n.rr*sc*(hot?1.18:1);n.r=r;
     if(n===hid)continue;const al=n.a*(on||hot||!focus?1:n.f);let fill=n===focus?'#ffffff':col[hueOf(n)];if(fill===bg)fill='#ffffff';
-    if(n===active){ctx.beginPath();ctx.arc(x,y,r+6,0,6.2832);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=4;ctx.stroke()}
-    if(n.kids.length&&!n.open&&focus&&n!==focus){ctx.beginPath();ctx.arc(x,y,r+4.5,0,6.2832);ctx.strokeStyle=mix(fill,'#000000',.35,.7*al);ctx.lineWidth=1.3;ctx.stroke()}
+    // a look's mark (active) and more (unopened children) run twice: top 0 before the ball, top 1 after it
+    const more=n.kids.length>0&&!n.open&&!!focus&&n!==focus;
+    if(n===active){if(LK&&LK.mark)LK.mark(n,x,y,r,0);else{ctx.beginPath();ctx.arc(x,y,r+6,0,6.2832);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=4;ctx.stroke()}}
+    if(more){if(LK&&LK.more)LK.more(n,x,y,r,fill,al,0);else{ctx.beginPath();ctx.arc(x,y,r+4.5,0,6.2832);ctx.strokeStyle=mix(fill,'#000000',.35,.7*al);ctx.lineWidth=1.3;ctx.stroke()}}
     if(n.s1){ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fillStyle=bg;ctx.fill();ctx.setLineDash([3,3]);ctx.strokeStyle=mix(fill,'#000000',.4,al);ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([])}
     else if(n.id==='earth')drawGlobe(x,y,r,al,now);
-    else ball(x,y,r,fill,al);
+    else{// squash and stretch: scale n.sq along angle n.sqa and 1/n.sq across it; the shadow and the highlight stay where the light is
+      const q=n.sq!==1;if(q){ctx.save();ctx.translate(x,y);ctx.rotate(n.sqa);ctx.scale(n.sq,1/n.sq);ctx.rotate(-n.sqa);ctx.translate(-x,-y)}
+      if(LK&&LK.hub&&n===focus)LK.hub(n,x,y,r,al);else if(LK&&LK.ball&&n!==focus)LK.ball(n,x,y,r,fill,al);else ball(x,y,r,fill,al);
+      if(q)ctx.restore()}
+    if(LK){if(n===active&&LK.mark)LK.mark(n,x,y,r,1);if(more&&LK.more)LK.more(n,x,y,r,fill,al,1)}
   }};
   const order=nodes.filter(n=>n.a>.05&&n.depth).sort((a,b)=>a.s[2]-b.s[2]);
   const isGlobe=n=>focus===byId.earth&&n===focus;
+  if(antic&&antic.A.under)antic.A.under(antic,t-antic.t0,ink);
   edges(false);dots(order.filter(n=>n.s[2]<0&&!isGlobe(n)));edges(true);dots(order.filter(n=>n.s[2]>=0&&!isGlobe(n)));
   if(focus===byId.earth)dots([focus]);
   if(focus===byId.earth)drawPlacePin();
@@ -804,10 +788,12 @@ function draw(){
   }
   bursts=bursts.filter(b=>now-b.t0<700);
   for(const b of bursts){const k=(now-b.t0)/700,q=b.n?b.n.s:pjx(b.w[0],b.w[1],b.w[2],FQ);ctx.beginPath();ctx.arc(q[0],q[1],(b.n?b.n.r||12:10)+4+k*50,0,6.2832);ctx.strokeStyle=b.ink?rgba(ink,(1-k)*.9):`rgba(255,255,255,${(1-k)*.9})`;ctx.lineWidth=(b.ink?4:3)*(1-k)+.5;ctx.stroke()}
+  if(JPX.fx.draw)JPX.fx.draw(ink);
   // labels: most important first, skip any that would collide
   labelRects=[];ctx.textBaseline='middle';
   const pri=n=>(onPath.has(n)?1e4:0)+(n===hover?5e3:0)+(n===focus||!focus?4e3:0)+(active&&n.parent===active?2e3:0)-n.depth*300+n.s[2];
   for(const n of order.slice().sort((a,b)=>pri(b)-pri(a))){
+    if(n===focus&&LK&&LK.hubLabel===false)continue;
     const top=!focus||n===focus,must=onPath.has(n)||n===hover||top;if(!must&&n.f<.68)continue;
     const[x,y]=n.s,r=n.r,ld=n.depth-1,on=onPath.has(n);
     // family members get a second line with the full place
@@ -830,15 +816,15 @@ function draw(){
 }
 let frames=0,lastFrame=null,frameDebt=0;
 function loop(now){
-  frameDebt+=lastFrame===null?1000/60:min(50,now-lastFrame);lastFrame=now;
+  requestAnimationFrame(loop);frameDebt+=lastFrame===null?1000/60:min(50,now-lastFrame);lastFrame=now;
   while(frameDebt>=1000/60){step();frameDebt-=1000/60}
-  if(frames++%120===0)tokens();draw();requestAnimationFrame(loop);
+  if(frames++%120===0)tokens();draw();
 }
 
 tokens();resize();[cx,cy]=centerT();cam.z=fit();
 if(phone)hint.textContent='Drag to turn · Tap a ball';
 function hashNode(){const id=location.hash.slice(1);return byId[id==='t2014-ca'?'t2016-ca':id]}
-{const n=hashNode();if(n)go(n)}
+{const n=hashNode();if(PLAYB&&(!n||n.branch!==PLAYB))go(PLAYB);else if(n)go(n)}
 addEventListener('resize',resize);
 addEventListener('hashchange',()=>{const n=hashNode();if(n)go(n);else if(!location.hash)clear()});
 for(const f of ['400 40px Gloock','500 14px "Familjen Grotesk"','700 21px "Familjen Grotesk"','400 10px "Martian Mono"'])try{document.fonts.load(f)}catch(e){}
