@@ -190,7 +190,7 @@ const DATA=N('jp','Jean-Paul Wilson',{d:'Lead AI Engineer at Nerdy. Mechanical e
     N('villagemd','VillageMD',{meta:'Lead Software Engineer · 2021 to 2023',d:'Managed 8 engineers while coding daily. Patient scheduling features drove tens of thousands of new appointments.'}),
     N('chr','C.H. Robinson',{meta:'Lead Software Engineer · 2020 to 2021',d:'Automation Lab. Built automation for delivery, payment and invoicing that saved several thousand FTE hours.'}),
     N('fsh','First Stop Health',{meta:'Senior Developer · 2019 to 2020',d:'Telehealth. Migrated APIs for the mobile team and shipped features for a suite used by hundreds of companies.'}),
-    N('solar','Solar PV contract',{meta:'Software Engineer · 2017 to 2019',d:'Data pipelines for solar plant telemetry, feeding ML image classifiers that measured the effect of maintenance.'}),
+    N('solar','Contract work',{meta:'Software Engineer · 2017 to 2019',d:'Data pipelines for solar plant telemetry, feeding ML image classifiers that measured the effect of maintenance.'}),
     N('eskom','Eskom',{meta:'Engineer & Developer · 2008 to 2017',d:'Started as a mechanical engineer and designed a wellhead system that saved about $5M in equipment. Then built web apps for research teams.'}),
   ]),
   N('builds','Projects',{d:'Things JP built and shipped on his own. Most are live.'},[
@@ -426,7 +426,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R0=()=>mul(axisAngle([1,0,0],-.3),axisAngle([0,1,0],.45));
 let W=0,H=0,dpr=1,phone=false,col={},Rm=R0(),cam={z:1,uz:1},cx=0,cy=0,active=null,focus=null,hover=null,aim=false,spin=[0,0],idle=0;
 let pulse=null,bursts=[],lit=new Map(),labelRects=[],t=0,strA=1,antic=null,nextAntic=260,lastK='',PLAY=null;
-const CAMD=1150,WHITE='#ffffff',BLACK='#141414';
+const CAMD=1150,WHITE='#ffffff';
 let bgNow=WHITE,flood=null,inkCss='';
 const lum=h=>{const v=parseInt(h.slice(1),16);return(.299*(v>>16&255)+.587*(v>>8&255)+.114*(v&255))/255};
 function setBg(c,at){const cur=flood?flood.to:bgNow;if(c===cur)return;if(flood)bgNow=flood.to;flood={to:c,x:at[0],y:at[1],t0:performance.now()};fav(c)}
@@ -551,7 +551,7 @@ function kick(n){if(reduce)return;for(const m of nodes){if(m===n||m.a<.5)continu
 function go(n,opt){
   if(!n)return;opt=opt||{};hint.classList.add('off');endAntic();pulse=null;
   const previousTrip=tripView;selectTripView(n);
-  if(n===root){focus=null;active=root;aim=false;nodes.forEach(m=>m.open=false);render();setBg(BLACK,[cx,cy]);setHash('jp');return}
+  if(n===root){focus=null;active=root;aim=false;nodes.forEach(m=>m.open=false);render();setBg(WHITE,[cx,cy]);setHash('jp');return}
   const prev=active,same=n===active,inBranch=focus===n.branch&&prev&&prev!==root&&prev.branch===n.branch;
   focus=n.branch;for(let p=n.parent;p&&p.depth>=1;p=p.parent)p.open=true;active=n;
   const arrive=()=>{
@@ -615,7 +615,7 @@ function listing(on){sheet.hidden=!on;document.body.classList.toggle('listing',o
 sheet.addEventListener('click',e=>{const f=e.target.closest('[data-fold]');if(f){const u=f.parentNode.querySelector('ul');u.hidden=!u.hidden;f.setAttribute('aria-expanded',String(!u.hidden));return}const b=e.target.closest('[data-go]');if(b){listing(false);go(byId[b.dataset.go])}});
 $('listBtn').onclick=()=>listing(sheet.hidden);
 $('resetBtn').onclick=()=>{listing(false);reset()};
-$('me').onclick=()=>{listing(false);go(root)};
+$('me').onclick=()=>{const was=active===root&&!card.hidden&&!tucked;listing(false);reset();if(!was){tuck(false);go(root)}};
 const find=$('find'),q=$('q'),hits=$('hits');
 function openFind(on){find.hidden=!on;$('findBtn').hidden=on;if(on){q.value='';hits.hidden=true;q.focus()}}
 $('findBtn').onclick=()=>openFind(true);
