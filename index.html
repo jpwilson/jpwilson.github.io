@@ -79,6 +79,7 @@ body.listing .ico .g{display:block}
 .ico:hover svg,.ico[aria-pressed="true"] svg{stroke:var(--paper)}
 .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .find{position:relative;color:#141414}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .find input{transform-origin:100% 50%;height:40px;width:190px;max-width:44vw;border-radius:20px;border:1.5px solid #141414;background:#fff;color:#141414;font:500 15px var(--sans);padding:0 14px;outline:none}
 .find:not([hidden]) input{animation:boing .75s cubic-bezier(.3,1.3,.5,1)}
 .find li{animation:drop .5s cubic-bezier(.3,1.5,.5,1) backwards}
@@ -102,11 +103,17 @@ body.listing .ico .g{display:block}
 .card{cursor:pointer}
 .card.tucked{transform:translateX(calc(-100% + 44px)) rotate(-9deg);overflow:hidden}
 .card.tucked:hover{transform:translateX(calc(-100% + 62px)) rotate(-6deg)}
-.tab{display:none;position:absolute;top:16px;bottom:16px;right:0;width:60px;writing-mode:vertical-rl;text-orientation:sideways;font-family:var(--serif);font-size:22px;line-height:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;border-radius:0 14px 14px 0}
-.tab::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--hue,#141414);margin-bottom:.4em}
+/* The tucked card turns about its bottom-left corner, so only the lower end of its right edge stays on screen.
+   The tab's title is turned half a turn to start there and read upward, so the start of every title is in view. */
+/* z-index: the card's faded lines (opacity below 1) would otherwise paint over the tab */
+.tab{display:none;position:absolute;z-index:1;top:16px;bottom:16px;right:0;width:60px;padding:0;background:#fff;border-radius:0 14px 14px 0}
+.tab span{display:block;height:100%;writing-mode:vertical-rl;text-orientation:sideways;font-family:var(--serif);font-size:22px;line-height:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(180deg);text-align:start}
+.tab span::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--hue,#141414);margin-bottom:.4em}
 .card.tucked .tab{display:block}
 .card.tucked .x,.card.tucked .tk{display:none}
 .card.tucked>*{pointer-events:none}
+.cbody{display:contents}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .card.deal{animation:deal .6s cubic-bezier(.34,1.45,.64,1)}
 .card.nudge{animation:nudge .55s ease}
 @keyframes deal{from{transform:translateX(-112%) rotate(-16deg)}}
@@ -120,11 +127,12 @@ body.listing .ico .g{display:block}
 .crumbs{display:flex;flex-wrap:wrap;gap:2px 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding-right:46px;opacity:.65}
 .crumbs button:hover{text-decoration:underline}
 .card .ttl{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:0;text-wrap:balance;padding-right:44px}
+.card .ttl:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .chip.up{border-style:double;border-width:3px;padding:2.5px 10px}
 .chip.cross{border-style:dashed}
 .chip.seq{border-style:dotted;border-width:2px;padding:3.5px 10.5px}
 .card.places .chip{border-style:solid;border-width:1.5px;padding:4px 11px}
-.key{font-family:var(--mono);font-size:9px;opacity:.55;margin:0;line-height:1.6}
+.key{font-family:var(--mono);font-size:9px;opacity:.65;margin:0;line-height:1.6}
 .card .ttl::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--hue,#141414);border:1.5px solid #141414;margin-right:.3em;vertical-align:.12em}
 .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;margin:0;line-height:1.6;opacity:.7}
 .desc{font-size:16px;line-height:1.5;margin:0}
@@ -144,11 +152,12 @@ body.listing .ico .g{display:block}
 .hint.off{opacity:0}
 
 .sheet{position:absolute;inset:0;z-index:5;background:#fff;color:#141414;overflow:auto;
-  padding:calc(96px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+  --st:max(calc(96px + env(safe-area-inset-top,0px)),calc(var(--barb,0px) + 9px));
+  padding:var(--st) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .sheet .inner{max-width:780px;margin:0 auto}
 .js .sheet:not(.on){display:none}
 html:not(.js) .tools{display:none}
-.sheet::before{content:"";display:block;position:sticky;top:calc(-96px - env(safe-area-inset-top,0px));z-index:1;height:calc(92px + env(safe-area-inset-top,0px));margin:calc(-96px - env(safe-area-inset-top,0px)) calc(-1*max(16px,env(safe-area-inset-right,0px))) 4px calc(-1*max(16px,env(safe-area-inset-left,0px)));background:linear-gradient(#fff 88%,#fff0);pointer-events:none}
+.sheet::before{content:"";display:block;position:sticky;top:calc(-1*var(--st));z-index:1;height:calc(var(--st) - 4px);margin:calc(-1*var(--st)) calc(-1*max(16px,env(safe-area-inset-right,0px))) 4px calc(-1*max(16px,env(safe-area-inset-left,0px)));background:linear-gradient(#fff 88%,#fff0);pointer-events:none}
 .sheet h2,.sheet h3{margin:0;font:inherit}
 .sheet h3{display:inline-block}
 .sheet .lede{font-size:17px;line-height:1.5;max-width:60ch;margin:0 0 28px}
@@ -180,7 +189,7 @@ html:not(.js) .tools{display:none}
   .links a{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0}
   .links svg{display:block}
   .me{font-size:22px;padding-top:9px}
-  .find input{width:150px}
+  .find input{width:150px;font-size:16px}
 }
 </style>
 </head>
@@ -200,8 +209,9 @@ html:not(.js) .tools{display:none}
 </header>
 
 <main>
-<canvas id="c" tabindex="0" aria-label="A sphere of connected nodes covering Jean-Paul Wilson's work, builds, videos, running, places, family and education. Drag to turn it. The list button gives a text version."></canvas>
-<aside class="card" id="card" aria-live="polite" hidden></aside>
+<canvas id="c" tabindex="0" aria-label="A sphere of connected nodes covering Jean-Paul Wilson's work, builds, videos, running, places, family and education. Drag to turn it, or use the arrow keys to move between nodes. The list button gives a text version."></canvas>
+<aside class="card" id="card" hidden></aside>
+<div class="vh" id="say" aria-live="polite"></div>
 <div class="hint" id="hint" hidden></div>
 
 <div class="sheet" id="sheet" tabindex="-1" aria-label="Everything about Jean-Paul Wilson, as text">
@@ -686,8 +696,8 @@ html:not(.js) .tools{display:none}
 </div>
 </main>
 
-<script src="globe.js"></script>
-<script src="trip-map.js"></script>
+<script src="globe.js?v=1"></script>
+<script src="trip-map.js?v=2"></script>
 <script src="fx.js?v=2"></script>
 <script src="glue.js?v=2"></script>
 <script src="antics.js?v=2"></script>
@@ -1000,11 +1010,13 @@ let pulse=null,bursts=[],lit=new Map(),labelRects=[],t=0,strA=1,antic=null,nextA
 const LOOK=(()=>{const L=JPX.looks,q=QS.get('look');if(q&&Object.hasOwn(L,q))return L[q];const k=Object.keys(L).find(k=>L[k]&&L[k].def);return k?L[k]:null})();
 const lookOn=()=>focus&&focus!==byId.earth?LOOK:null;
 // on the home view, left alone for CALM frames (?calm=<seconds>, default 45), the string reties itself into another shape
-const CALM=(()=>{const c=+QS.get('calm');return c>0&&c<=3600?Math.round(c*60):2700})(),FIXED=QS.has('shape')||QS.has('play');
+const CALM=(()=>{const c=+QS.get('calm');return c>=5&&c<=3600?Math.round(c*60):2700})(),FIXED=QS.has('shape')||QS.has('play');
 const CAMD=1150,WHITE='#ffffff';
 let bgNow=WHITE,flood=null,inkCss='',paper=WHITE;
 const lum=h=>{const v=parseInt(h.slice(1),16);return(.299*(v>>16&255)+.587*(v>>8&255)+.114*(v&255))/255};
-function setBg(c,at){const cur=flood?flood.to:bgNow;if(c===cur)return;if(flood)bgNow=flood.to;flood={to:c,x:at[0],y:at[1],t0:performance.now()};fav(c)}
+// the phone browser bar follows the page colour
+const THEME=document.querySelector('meta[name="theme-color"]');
+function setBg(c,at){const cur=flood?flood.to:bgNow;if(c===cur)return;if(flood)bgNow=flood.to;flood={to:c,x:at[0],y:at[1],t0:performance.now()};fav(c);if(THEME)THEME.content=c}
 // the tab icon: bold JP on a rounded square; inside a branch it takes that branch's colour, at home (WHITE) it steps through the seven (see step)
 let favK=null,favC='',favI=floor(random()*7);
 function fav(c){if(c===WHITE)c=col['--h'+(favI%7+1)];if(!c||c===favC)return;try{const k=favK||(favK=document.createElement('canvas'));k.width=k.height=64;const g=k.getContext('2d');
@@ -1015,10 +1027,17 @@ function fav(c){if(c===WHITE)c=col['--h'+(favI%7+1)];if(!c||c===favC)return;try{
   // a fresh <link> each time: some browsers ignore an href change on the old one
   const l=document.createElement('link'),o=document.getElementById('fav');l.rel='icon';l.id='fav';l.type='image/png';l.href=k.toDataURL();o?o.replaceWith(l):document.head.append(l);favC=c}catch(e){}}
 function tokens(){const cs=getComputedStyle(document.documentElement);for(let i=1;i<=7;i++)col['--h'+i]=cs.getPropertyValue('--h'+i).trim()}
-function resize(){dpr=min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;phone=W<=640}
+// where the header ends: the list's top padding (--barb) and the trip map's top (trip-map.js) follow it when the name wraps on narrow phones
+let barB=0;const bar=document.querySelector('.bar');
+function measureBar(){const b=Math.ceil(bar.getBoundingClientRect().bottom);if(b!==barB){barB=b;document.documentElement.style.setProperty('--barb',b+'px')}}
+if(window.ResizeObserver)new ResizeObserver(measureBar).observe(bar);
+function resize(){dpr=min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;phone=W<=640;measureBar();hint.textContent=phone?'Drag to turn · Tap a ball':'Drag to turn · Click a ball'}
 let tucked=true;
 const cardOpen=()=>!card.hidden&&!tucked;
-function tuck(on){tucked=on;card.classList.toggle('tucked',on);card.setAttribute('aria-label',on?'Card tucked away. Click to bring it out.':'')}
+// while tucked, everything but the title tab is inert, so Tab never lands on a hidden link; the tab is a button that brings the card out
+function tuck(on){tucked=on;card.classList.toggle('tucked',on);if(on)card.scrollTop=0;if(on)card.setAttribute('aria-label','Card tucked away. Click to bring it out.');else card.removeAttribute('aria-label');const b=card.querySelector('.cbody');if(b)b.inert=on}
+// after a keyboard move, focus goes to the card's title, or to the canvas when no card is out
+const land=()=>{const t=!card.hidden&&!tucked&&card.querySelector('.ttl');(t||cv).focus({preventScroll:true})};
 const replay=c=>{card.classList.remove('deal','nudge');if(c){void card.offsetWidth;card.classList.add(c)}};
 const centerT=()=>phone?[W/2,cardOpen()?max(190,(H-card.offsetHeight)/2+30):H/2+16]:[W/2+(cardOpen()&&W>980?150:0),H/2+18];
 const fit=()=>max(.3,min(1.1,min(W-(cardOpen()&&W>980?300:0),phone&&cardOpen()?H-card.offsetHeight-90:H-110)/(phone?700:800)));
@@ -1067,7 +1086,7 @@ function endAntic(){if(!antic)return;const a=antic;antic=null;nextAntic=PLAY?120
 window.play=k=>{k=String(k);if(reduce||!Object.hasOwn(ANT,k)||!antOk(k,SHAPES[shape]))return false;endAntic();startAntic(k);return!!antic};
 
 /* ---------- selecting ---------- */
-function setHash(id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+function setHash(id){try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}}
 function kick(n){if(reduce)return;for(const m of nodes){if(m===n||m.a<.5)continue;const d=[0,1,2].map(i=>m.p[i]-n.p[i]),l=hypot(d[0],d[1],d[2])||1,f=260/(l+70);for(let i=0;i<3;i++)m.v[i]+=d[i]/l*f}}
 function go(n,opt){
   if(!n)return;opt=opt||{};hint.classList.add('off');endAntic();pulse=null;
@@ -1106,9 +1125,9 @@ function render(){
   replay(tucked?'nudge':card.hidden?'deal':'');card.hidden=false;card.style.setProperty('--hue',n===root?'#141414':`var(${hueOf(n)})`);
   const ch=chain(n);
   let h=`<button class="x" type="button" data-close="1" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="tk" type="button" data-tuck="1" aria-label="Tuck the card away" title="Tuck away"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button>`;
-  h+=`<div class="tab" aria-hidden="true">${esc(n.title||n.label)}</div>`;
+  h=`<button class="tab" type="button" aria-label="${esc(n.title||n.label)}: bring the card out"><span>${esc(n.title||n.label)}</span></button><div class="cbody">`+h;
   if(ch.length>1)h+=`<div class="crumbs">${ch.slice(0,-1).map(m=>`<button type="button" data-go="${m.id}">${esc(m.depth?m.label:'JP')}</button><span>/</span>`).join('')}</div>`;
-  h+=`<h2 class="ttl">${esc(n.title||n.label)}</h2>`;
+  h+=`<h2 class="ttl" tabindex="-1">${esc(n.title||n.label)}</h2>`;
   const st={home:'Home',lived:'Lived here'}[n.st],meta=[st,n.meta].filter(Boolean).join(' · ')||(n.stats?earthStats():'');
   if(meta)h+=`<p class="meta">${esc(meta)}</p>`;
   if(n.d)h+=`<p class="desc">${esc(n.d)}</p>`;
@@ -1118,13 +1137,15 @@ function render(){
   if(nb.length){h+=`<div class="group"><h3>Edges · degree ${nb.length}</h3><div class="chips">${nb.map(([m,k])=>`<button class="chip ${k}" type="button" data-go="${m.id}" style="--c:var(${hueOf(m)})"><i></i>${esc(m.label)}</button>`).join('')}</div>`;
     const kinds=[nb.some(x=>x[1]==='up')&&'double: parent',nb.some(x=>x[1]==='seq')&&'dotted: before or after',nb.some(x=>!x[1])&&'solid: child',n.links2.length&&'dashed: cross edge'].filter(Boolean);
     if(kinds.length>1&&n.branch!==byId.earth)h+=`<p class="key">${kinds.join(' · ')}</p>`;h+=`</div>`}
-  card.innerHTML=h;card.scrollTop=0;card.classList.toggle('tucked',tucked);
+  card.innerHTML=h+'</div>';card.scrollTop=0;tuck(tucked);$('say').textContent=n.title||n.label;
 }
 card.addEventListener('click',e=>{
-  if(tucked){tuck(false);return}
+  const kb=card.contains(document.activeElement);
+  if(tucked){tuck(false);if(kb)land();return}
   if(e.target.closest('[data-close]')){clear();cv.focus({preventScroll:true});return}
-  const b=e.target.closest('[data-go]');if(b){go(byId[b.dataset.go]);return}
-  if(!e.target.closest('a'))tuck(true);
+  const b=e.target.closest('[data-go]');if(b){go(byId[b.dataset.go]);land();return}
+  // a click that ends a text selection leaves the card out, so its text can be copied
+  if(!e.target.closest('a')&&(e.target.closest('[data-tuck]')||!String(getSelection()))){tuck(true);if(kb)card.querySelector('.tab').focus({preventScroll:true})}
 });
 
 /* ---------- header: list, find, new shape ---------- */
@@ -1133,28 +1154,32 @@ const sheet=$('sheet');
 if(TEXT_SUM!==$('text').dataset.sum&&(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.protocol==='file:'))console.error('The text copy in index.html is out of date. Run: node _tools/build.mjs');
 $('text').innerHTML=TEXT_LIVE;
 let listOpen=false;
-function listing(on){listOpen=on;sheet.classList.toggle('on',on);document.body.classList.toggle('listing',on);const lb=$('listBtn');lb.setAttribute('aria-label',on?'Show the graph':'Show everything as a list');lb.title=on?'Graph':'List';lb.setAttribute('aria-expanded',String(on))}
-sheet.addEventListener('click',e=>{const f=e.target.closest('[data-fold]');if(f){const u=f.closest('li').querySelector('ul'),on=u.classList.toggle('folded');f.setAttribute('aria-expanded',String(!on));return}const b=e.target.closest('[data-go]');if(b){listing(false);go(byId[b.dataset.go])}});
+function listing(on){const was=listOpen,inside=sheet.contains(document.activeElement);listOpen=on;sheet.classList.toggle('on',on);document.body.classList.toggle('listing',on);const lb=$('listBtn');lb.setAttribute('aria-label',on?'Show the graph':'Show everything as a list');lb.title=on?'Graph':'List';lb.setAttribute('aria-expanded',String(on));if(on&&!was)sheet.focus({preventScroll:true});else if(was&&!on&&inside)lb.focus({preventScroll:true})}
+sheet.addEventListener('click',e=>{const f=e.target.closest('[data-fold]');if(f){const u=f.closest('li').querySelector('ul'),on=u.classList.toggle('folded');f.setAttribute('aria-expanded',String(!on));return}const b=e.target.closest('[data-go]');if(b){listing(false);go(byId[b.dataset.go]);land()}});
 $('listBtn').onclick=()=>listing(!listOpen);
 $('resetBtn').onclick=()=>{listing(false);reset()};
 $('me').onclick=()=>{const was=active===root&&!card.hidden&&!tucked;listing(false);reset();if(!was){tuck(false);go(root)}};
 const find=$('find'),q=$('q'),hits=$('hits');
-function openFind(on){find.hidden=!on;$('findBtn').hidden=on;if(on){q.value='';hits.hidden=true;q.focus()}}
+function openFind(on){const back=!on&&find.contains(document.activeElement);find.hidden=!on;$('findBtn').hidden=on;if(on){q.value='';hits.hidden=true;q.focus()}else if(back)$('findBtn').focus({preventScroll:true})}
 $('findBtn').onclick=()=>openFind(true);
 q.addEventListener('input',()=>{
   const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),s=clean(q.value.trim());if(!s){hits.hidden=true;return}
   const k=n=>clean([n.label,n.title,n.meta,...chain(n).slice(1,-1).map(p=>p.label)].filter(Boolean).join(' ')),words=s.split(/\s+/),m=nodes.filter(n=>n.depth&&words.every(w=>k(n).includes(w))).sort((a,b)=>Number(!clean(a.label).includes(s))-Number(!clean(b.label).includes(s))||a.depth-b.depth).slice(0,7);
   hits.hidden=!m.length;hits.innerHTML=m.map(n=>`<li><button type="button" data-go="${n.id}">${esc(n.label)}<span>${esc(n.branch.label)}</span></button></li>`).join('');
 });
-const pick=b=>{listing(false);go(byId[b.dataset.go]);openFind(false)};
+const pick=b=>{listing(false);go(byId[b.dataset.go]);openFind(false);land()};
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=hits.querySelector('[data-go]');if(b&&!hits.hidden)pick(b)}else if(e.key==='Escape'){openFind(false);e.stopPropagation()}});
 q.addEventListener('blur',()=>setTimeout(()=>{if(!find.contains(document.activeElement))openFind(false)},150));
 hits.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(b)});
+// keep focus in the search box while a result is pressed, or the blur timer hides the list before the click lands (Safari, Firefox)
+hits.addEventListener('mousedown',e=>e.preventDefault());
 addEventListener('keydown',e=>{
   if(e.target===q)return;
-  if(e.key==='Escape'){if(listOpen)listing(false);else clear();return}
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+  if(e.key==='Escape'){if(listOpen)listing(false);else{const f=card.contains(document.activeElement);clear();if(f)cv.focus({preventScroll:true})}return}
   if(e.key==='/'){e.preventDefault();openFind(true);return}
   if(listOpen||!e.key.startsWith('Arrow'))return;
+  if(!tucked&&!card.hidden&&card.contains(e.target))return;
   e.preventDefault();const n=active&&active!==root?active:null;if(!n){go(B[0]);return}
   const sib=n.parent.kids,i=sib.indexOf(n);
   if(e.key==='ArrowLeft'){n.depth>1?go(n.parent):clear()}
@@ -1174,6 +1199,7 @@ function hit(sx,sy){
   return null;
 }
 cv.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
   cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});moved=false;idle=0;
   if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=hypot(a.x-b.x,a.y-b.y);down=null;return}
   down={x:e.offsetX,y:e.offsetY,lx:e.offsetX,ly:e.offsetY,globe:focus===byId.earth&&hit(e.offsetX,e.offsetY)===focus};cv.style.cursor='grabbing';
@@ -1367,7 +1393,7 @@ function draw(){
     let pick=opts.find(o=>!clash(boxOf(o)));if(!pick){if(!must)continue;pick=opts[0]}
     const[al,lx,ly]=pick,box=boxOf(pick);
     labelRects.push(box);ctx.textAlign=al;
-    const la=n.a*(must?1:max(.6,n.f));
+    const la=n.a*(must?1:max(.8,n.f));
     const both=f=>{ctx.font=font;f(text,ly);if(sub){ctx.font=`500 12.5px ${FF}`;f(sub,ly+L2)}};
     if(must){ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=bg;both((s,yy)=>ctx.strokeText(s,lx,yy))}
     both((s,yy)=>{ctx.fillStyle=rgba(ink,s===sub?la*.78:la);ctx.fillText(s,lx,yy)});
@@ -1381,14 +1407,16 @@ function loop(now){
 }
 
 tokens();resize();[cx,cy]=centerT();cam.z=fit();
-if(phone)hint.textContent='Drag to turn · Tap a ball';
 function hashNode(){const id=location.hash.slice(1);return byId[id==='t2014-ca'?'t2016-ca':id]}
-{const n=hashNode();if(PLAYB&&(!n||n.branch!==PLAYB))go(PLAYB);else if(n)go(n)}
+// the hint shows on the home view until the first interaction (go() and a drag also turn it off)
+hint.hidden=false;addEventListener('pointerdown',()=>hint.classList.add('off'),{once:true});addEventListener('keydown',()=>hint.classList.add('off'),{once:true});
 addEventListener('resize',resize);
 addEventListener('hashchange',()=>{const n=hashNode();if(n)go(n);else if(!location.hash)clear()});
 for(const f of ['400 40px Gloock','500 14px "Familjen Grotesk"','700 21px "Familjen Grotesk"','400 10px "Martian Mono"'])try{document.fonts.load(f)}catch(e){}
 try{document.fonts.load('700 46px "Familjen Grotesk"').then(()=>{favC='';fav(flood?flood.to:bgNow)},()=>{})}catch(e){}
 requestAnimationFrame(loop);
+// a deep link opens one frame in, once the first frame has placed the nodes, so the colour flood starts from the right ball
+requestAnimationFrame(()=>{const n=hashNode();if(PLAYB&&(!n||n.branch!==PLAYB))go(PLAYB);else if(n)go(n)});
 window.JP_OK=1;
 </script>
 </body>

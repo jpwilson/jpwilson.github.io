@@ -18,6 +18,8 @@ One-time setup in each clone, so the commit hook runs: `git config core.hooksPat
 
 When the job title or employer changes, change it in four places, which the build checks against each other: the first Work entry and the root `bio` in the data section, and in the head the `<title>`, the meta description and the JSON-LD.
 
+The share image (`og.png`) and the icon files are drawn from the real page by `_tools/art.js`; its header says how to run it. The share image carries the tagline "Lead AI Engineer at Nerdy. Founder. Marathon runner.", so a job change means editing that line in `_tools/art.js` and redrawing. The build does not check this one.
+
 ## Security
 - Content-Security-Policy: the page loads nothing from other sites. Scripts, styles, fonts and images are all local. Anything new that loads from elsewhere will silently fail unless the policy on line 5 of `index.html` is widened, and it should not be.
 - Values from the address (`location.hash`, query switches) must never index a plain object. Use `Object.hasOwn`, `findIndex` or objects made with `Object.create(null)`.

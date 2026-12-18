@@ -127,7 +127,8 @@ function paintTripSurface(v,r,now){
 // neighbours can share a shoreline and still have individually selectable beads.
 function tripLayout(v){
   const left=cardOpen()&&W>980?Math.min(card.offsetWidth+30,W*.36):0;
-  const width=W-left,top=phone?102:68,bottom=phone&&cardOpen()?H-card.offsetHeight-28:H-20;
+  // The header can wrap on narrow phones; barB (where it ends, measured by the page) only ever pushes the map down.
+  const width=W-left,top=Math.max(phone?102:68,typeof barB==='number'?barB+14:0),bottom=phone&&cardOpen()?H-card.offsetHeight-28:H-20;
   const height=Math.max(100,bottom-top),narrow=width<590;
   const r=Math.max(28,Math.min(252,narrow?width*.345:(width-252)*.32,height*(narrow?.28:.34)));
   const x=left+width/2,y=top+height*.51;
