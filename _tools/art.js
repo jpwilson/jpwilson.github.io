@@ -17,7 +17,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8800/', out = path.join(__dirn
   await card.goto(base + '?shape=rose', { waitUntil: 'load' });
   await card.evaluate(() => document.fonts.ready);
   await card.addStyleTag({ content: `
-    .bar,.hint,.card{display:none!important}
+    .bar,.card{display:none!important}
     #ogt{position:absolute;left:46px;top:0;bottom:0;width:330px;display:flex;flex-direction:column;justify-content:center;z-index:9;color:#141414;pointer-events:none}
     #ogt .u{font-family:"Martian Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:16px}
     #ogt .n{font-family:"Gloock",serif;font-size:62px;line-height:.98;letter-spacing:-.01em;margin:0}
