@@ -1,0 +1,2 @@
+# GitHub Pages builds this site with Jekyll. These files are for people and coding agents, not for visitors.
+exclude: [AGENTS.md, CLAUDE.md, README.md, review]

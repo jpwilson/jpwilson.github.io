@@ -1,0 +1,155 @@
+# Jean-Paul Wilson (JP Wilson)
+
+> Jean-Paul (JP) Wilson is Lead AI Engineer at Nerdy and lives in Edmond, Oklahoma. A mechanical engineer turned software engineer, he has shipped software for 15+ years, founded the EV marketplace EVLineup, and runs marathons (best 2:42).
+
+Home page: https://jpwilson.github.io/ (the list button on the page shows everything below as text)
+Profiles: GitHub https://github.com/jpwilson · LinkedIn https://www.linkedin.com/in/jeanpaulwilson/ · Strava https://www.strava.com/athletes/3441493
+
+## Work
+15+ years of shipping software, most recently AI products. Eight stops, newest first.
+
+- **Nerdy** (Lead AI Engineer · 2026 to now): Reports to the CEO. Sets the technical direction for the company’s move to AI-first and builds AI tutoring products such as Conversation Club and AI avatar tutors.
+- **Gauntlet AI** (AI Engineer · Jan to Mar 2026): Ten-week full-time intensive in Austin. Shipped about 20 AI systems against a target of 6, then got recruited to Nerdy. [See the portfolio](https://jpwilson.github.io/gauntlet-portfolio/)
+- **EVLineup** (Founder & CTO · 2023 to 2025): Founded and built an EV marketplace solo: product, engineering, dealer sales and go-to-market.
+- **VillageMD** (Lead Software Engineer · 2021 to 2023): Managed 8 engineers while coding daily. Patient scheduling features drove tens of thousands of new appointments.
+- **C.H. Robinson** (Lead Software Engineer · 2020 to 2021): Automation Lab. Built automation for delivery, payment and invoicing that saved several thousand FTE hours.
+- **First Stop Health** (Senior Developer · 2019 to 2020): Telehealth. Migrated APIs for the mobile team and shipped features for a suite used by hundreds of companies.
+- **Contract work** (Software Engineer · 2017 to 2019): Data pipelines for solar plant telemetry, feeding ML image classifiers that measured the effect of maintenance.
+- **Eskom** (Engineer & Developer · 2008 to 2017): Started as a mechanical engineer and designed a wellhead system that saved about $5M in equipment. Then built web apps for research teams.
+
+## Projects
+Things JP built and shipped on his own. Most are live.
+
+- **NewsPlatform** (Publishing): A free, independent news publishing platform for writers and newsrooms. [Visit](https://www.newsplatform.org/)
+- **EVLineup** (EV marketplace): Compare electric vehicles on specs, price, range and ratings. [Visit](https://www.evlineup.org)
+- **Bookmarker** (iPhone app): Saves links from Instagram, X, TikTok and YouTube and files them by topic automatically. [Visit](https://bookmarker.lol/app/)
+- **Our Family Socials** (Private social network): A private social platform for families, built because JP’s own family is spread across seven countries. [Visit](https://ourfamilysocials.com)
+- **Campaign Generator** (Marketing automation): Turns one product brief into a full marketing campaign, from strategy to video ads. [Open](https://jpw-campaign-studio.vercel.app)
+- **Pilot Practice** (Learning game): A game that teaches the FAA Private Pilot knowledge test. [Play it](https://pilot-in-command.vercel.app)
+- **Data Annotation** (Training games): Specialized training and learning games for frontier AI labs. [Open](https://jpw-ops.vercel.app)
+- **Gauntlet projects** (About 20 AI systems): A few of the systems shipped in ten weeks at Gauntlet AI. [Full portfolio](https://jpwilson.github.io/gauntlet-portfolio/)
+  - **LegacyLens**: Search and Q&A over legacy Fortran and COBOL code. 92% precision@5 across 1,400 routines. [Code on GitHub](https://github.com/jpwilson/legacylens)
+  - **Agent-Folio**: A financial agent with 11 tools and a 75-case adversarial eval suite that runs on every release. [Code on GitHub](https://github.com/jpwilson/agent-folio)
+  - **AI Video Tutor**: A real-time Socratic video tutor with a talking avatar and a sub-100ms first token. [Code on GitHub](https://github.com/jpwilson/nerdy-vid-tutor)
+  - **SkyFi Verification**: A business-verification platform that runs 7 checks into one weighted score. [Code on GitHub](https://github.com/jpwilson/skyfi-verif-int)
+  - **AI GoFundMe**: A giving agent built for a GoFundMe hiring event, with a trace for every decision. [Code on GitHub](https://github.com/jpwilson/gfm-v1)
+
+## Videos
+Projects that are easier to watch than to read about.
+
+- **2017 ML + CV self-driving**: Machine learning and computer vision projects from 2017.
+  - **Lane Finding** (Computer vision · 2017): Finds lane lines in dashcam video. [Watch on YouTube](https://youtu.be/cHhb8OZeVXo)
+  - **Vehicle Detection** (Machine learning and computer vision · 2017): Detects and tracks other vehicles in dashcam video. [Watch on YouTube](https://youtu.be/XZyl9q-_iPA)
+- **Home projects**: Building things at the house in Edmond.
+  - **2025 home renovation**: Five short videos from the renovation.
+    - **Upstairs renovation** (Two videos): [Watch part 1](https://youtube.com/shorts/3x6iUrUJaRY) [Watch part 2](https://youtube.com/shorts/CQWNSZOqwpI)
+    - **Drainage**: [Watch on YouTube](https://youtube.com/shorts/YdMMoq-g5Is)
+    - **Synthetic turf**: [Watch on YouTube](https://www.youtube.com/shorts/c24K6LuMNTE)
+    - **Glass fence**: [Watch on YouTube](https://youtube.com/shorts/539f3rK4k9Q)
+
+## Running
+Marathon best 2:42. Building toward the Comrades Marathon.
+
+- **Strava**: Every run, logged. [Follow on Strava](https://www.strava.com/athletes/3441493)
+- **Races**: What is coming up and what is done.
+  - **Upcoming**
+    - **The Woodlands Marathon** (The Woodlands, Texas · Saturday, February 27, 2027): Just north of Houston. Entered. [Race site](https://www.thewoodlandsmarathon.com)
+    - **Comrades Marathon 100** (South Africa · Sunday, June 13, 2027): The 100th running, about 90 km from Pietermaritzburg to Durban. The goal is a silver medal. [Race site](https://www.comrades.com)
+  - **Past**
+    - **Route 66 Marathon** (Tulsa, Oklahoma · Sunday, November 22, 2026): [Race site](https://www.route66marathon.com)
+    - **New York City Marathon**
+    - **OKC half marathon**
+    - **Tulsa half marathon**
+    - **Champaign races**
+
+## Earth
+Homes and journeys.
+
+- **Lived**: Places I’ve called home.
+  - **Africa**
+    - **South Africa**: Where JP grew up, studied and started his career.
+      - **Gauteng**
+        - **Johannesburg** (Lived here): Studied engineering at Wits and worked at Eskom.
+  - **North America**
+    - **United States**
+      - **Illinois**
+        - **Champaign** (Lived here): First stop in the United States.
+        - **Chicago** (Lived here): First Stop Health, C.H. Robinson and VillageMD.
+      - **Oklahoma**
+        - **Edmond** (Home): Home base, just north of Oklahoma City.
+- **Visited**: Trips, oldest first.
+  - **1998 · United States** (1998): Oklahoma, Missouri and Dallas.
+    - **Oklahoma**
+    - **Missouri**
+    - **Dallas**
+  - **2001 · Switzerland** (May and June 2001)
+  - **2007 · Thailand** (December 2007)
+  - **2008 · Mozambique** (2008)
+    - **Xai-Xai**
+  - **2011 · Argentina** (September 2011): From the falls in the north to the glaciers in the south.
+    - **Buenos Aires**
+    - **Iguazú Falls**
+    - **Mendoza**
+    - **El Chaltén**
+    - **Perito Moreno Glacier**
+  - **2014 · United States** (October 2014): Texas first, then Oklahoma.
+    - Texas: Austin, Dallas
+    - Oklahoma: Oklahoma City, Edmond
+  - **2015 · Abu Dhabi and India** (2015): Honeymoon.
+    - **Abu Dhabi**
+    - **India**
+      - Agra: Agra Fort, Taj Mahal
+      - **Goa**
+  - **2016 · Canada** (September 2016): Toronto, Niagara Falls and time in Burlington.
+    - **Toronto**
+    - **Niagara Falls** (Ontario, Canada)
+    - **Burlington** (Ontario, Canada)
+      - **Brant Street Pier** (Burlington Pier · Burlington, Ontario)
+  - **2016 · United States** (2016 · California): Down Highway 1, from San Francisco to Southern California.
+    - **San Francisco**
+    - **Santa Barbara**
+    - **Los Angeles**
+    - **Irvine**
+    - **Orange County**
+  - **2024 · United Kingdom** (May 2024): Time in England, before heading to Switzerland.
+    - **Cranleigh**
+    - **Guildford**
+    - **Chilworth**
+    - **London**
+  - **2024 · Switzerland** (May 2024): Stayed in Lauterbrunnen, explored the mountains and spent time in Zurich.
+    - **Lauterbrunnen**: Our base for the trip.
+    - **Grindelwald**
+    - **Interlaken**
+    - **Zurich**
+  - **2025 · Caribbean cruise** (January 2025): Seven nights on Harmony of the Seas, out of Galveston and back.
+    - **Galveston**
+    - **Roatán, Honduras**
+    - **Costa Maya, Mexico**
+    - **Cozumel, Mexico**
+  - **South Africa, many times**: Back home, again and again.
+    - **Johannesburg**: Several times.
+    - **Cape Town**
+  - **More United States** (Other visits)
+    - **Chicago**
+    - **Denver**
+    - New York: Manhattan, Brooklyn
+
+## Family
+Five of us in Edmond, and the rest of the family spread across six other countries.
+
+- **Home**
+- **Mother**
+- **Brother**
+- **Brother**
+- **Sister**
+- **Brother**
+- **Father**
+- **Brother-in-law**
+- **Sister-in-law**
+- **Brother-in-law**
+
+## Education
+Engineering first, software second.
+
+- **Wits University** (MSc 2014 · BSc 2008): University of the Witwatersrand, Johannesburg. Master’s and bachelor’s degrees in mechanical engineering.
+- **Udacity** (2016 and 2017): Full Stack Web Developer and Self-Driving Car nanodegrees.

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Blocks a commit when the text copy in index.html or llms.txt is out of step with the data in index.html.
+git diff --cached --name-only | grep -qE '^(index\.html|llms\.txt|_tools/build\.mjs)$' || exit 0
+[ -f _tools/build.mjs ] || exit 0
+command -v node >/dev/null 2>&1 || { echo "pre-commit: node not found, skipping the text-copy check"; exit 0; }
+node _tools/build.mjs --check || { echo "Run: node _tools/build.mjs   then: git add index.html llms.txt"; exit 1; }

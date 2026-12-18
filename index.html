@@ -2,21 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jean-Paul Wilson</title>
-<link rel="icon" id="fav" type="image/png" href="data:image/png;base64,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">
-<meta name="description" content="Jean-Paul Wilson. Lead AI Engineer at Nerdy, founder, marathon runner. Work, builds, videos, running and places, as a sphere you can turn.">
-<meta property="og:title" content="Jean-Paul Wilson">
-<meta property="og:description" content="Lead AI Engineer at Nerdy, founder, marathon runner. Everything about JP as a sphere you can turn.">
+<script>document.documentElement.classList.add('js');addEventListener('load',function(){if(!window.JP_OK)document.documentElement.classList.remove('js')});window.HIDE_SAMPLES=true;Object.hasOwn||(Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)})</script>
+<title>Jean-Paul Wilson (JP Wilson) · Lead AI Engineer at Nerdy</title>
+<meta name="description" content="Jean-Paul (JP) Wilson is Lead AI Engineer at Nerdy in Edmond, Oklahoma: mechanical engineer turned software engineer, EVLineup founder, 2:42 marathoner.">
+<link rel="canonical" href="https://jpwilson.github.io/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="profile">
+<meta property="og:site_name" content="Jean-Paul Wilson">
+<meta property="og:url" content="https://jpwilson.github.io/">
+<meta property="og:title" content="Jean-Paul Wilson (JP Wilson) · Lead AI Engineer at Nerdy">
+<meta property="og:description" content="Lead AI Engineer at Nerdy. Mechanical engineer turned software engineer, founder, marathon runner. Everything about JP as a sphere you can turn.">
+<meta property="og:image" content="https://jpwilson.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jean-Paul Wilson, Lead AI Engineer at Nerdy: seven coloured balls labelled Work, Projects, Videos, Running, Earth, Family and Education.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Jean-Paul Wilson","alternateName":"JP Wilson","jobTitle":"Lead AI Engineer","worksFor":{"@type":"Organization","name":"Nerdy"},"homeLocation":{"@type":"Place","name":"Edmond, Oklahoma"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of the Witwatersrand"},"sameAs":["https://github.com/jpwilson","https://www.linkedin.com/in/jeanpaulwilson/"]}}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://jpwilson.github.io/#website","url":"https://jpwilson.github.io/","name":"Jean-Paul Wilson","alternateName":"JP Wilson","inLanguage":"en"},
+{"@type":"ProfilePage","@id":"https://jpwilson.github.io/#page","url":"https://jpwilson.github.io/","name":"Jean-Paul Wilson (JP Wilson) · Lead AI Engineer at Nerdy","inLanguage":"en","isPartOf":{"@id":"https://jpwilson.github.io/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jpwilson.github.io/og.png","width":1200,"height":630},
+"mainEntity":{"@type":"Person","@id":"https://jpwilson.github.io/#jp","name":"Jean-Paul Wilson","alternateName":"JP Wilson","givenName":"Jean-Paul","familyName":"Wilson","url":"https://jpwilson.github.io/","description":"Jean-Paul (JP) Wilson is Lead AI Engineer at Nerdy and lives in Edmond, Oklahoma. A mechanical engineer turned software engineer, he has shipped software for 15+ years, founded the EV marketplace EVLineup, and runs marathons (best 2:42).","jobTitle":"Lead AI Engineer","worksFor":{"@type":"Organization","name":"Nerdy"},"homeLocation":{"@type":"Place","name":"Edmond, Oklahoma","address":{"@type":"PostalAddress","addressLocality":"Edmond","addressRegion":"Oklahoma","addressCountry":"US"}},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of the Witwatersrand","alternateName":"Wits University"},"knowsAbout":["Artificial intelligence","Software engineering","Machine learning","Computer vision","Mechanical engineering"],"sameAs":["https://github.com/jpwilson","https://www.linkedin.com/in/jeanpaulwilson/","https://www.strava.com/athletes/3441493"]}}]}
 </script>
+<link rel="preload" href="fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.HIDE_SAMPLES=true</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500&display=swap">
 <style>
+@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gloock-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gloock-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/martian-mono-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/martian-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Layout: a white page, one sphere of solid coloured discs, the name in the middle.
    Picking something floods the whole page with that branch's colour; a plain white card answers it. */
 :root{
@@ -44,6 +65,7 @@ body.listing .ico:hover svg{stroke:#fff}
 body.listing .ico .g{display:block}
 .bar>*{pointer-events:auto}
 .id{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.who{margin:0;font:inherit}
 .me{font-family:var(--serif);font-size:26px;line-height:1;padding:6px 0 0;letter-spacing:-.005em}
 .me:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .links{display:flex;gap:18px;flex-wrap:wrap}
@@ -97,21 +119,21 @@ body.listing .ico .g{display:block}
 .meta,.desc{padding-right:44px}
 .crumbs{display:flex;flex-wrap:wrap;gap:2px 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding-right:46px;opacity:.65}
 .crumbs button:hover{text-decoration:underline}
-.card h1{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:0;text-wrap:balance;padding-right:44px}
+.card .ttl{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:0;text-wrap:balance;padding-right:44px}
 .chip.up{border-style:double;border-width:3px;padding:2.5px 10px}
 .chip.cross{border-style:dashed}
 .chip.seq{border-style:dotted;border-width:2px;padding:3.5px 10.5px}
 .card.places .chip{border-style:solid;border-width:1.5px;padding:4px 11px}
 .key{font-family:var(--mono);font-size:9px;opacity:.55;margin:0;line-height:1.6}
-.card h1::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--hue,#141414);border:1.5px solid #141414;margin-right:.3em;vertical-align:.12em}
+.card .ttl::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--hue,#141414);border:1.5px solid #141414;margin-right:.3em;vertical-align:.12em}
 .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;margin:0;line-height:1.6;opacity:.7}
 .desc{font-size:16px;line-height:1.5;margin:0}
 .sample{font-family:var(--mono);font-size:9.5px;border:1.5px dashed #141414;border-radius:6px;padding:4px 8px;align-self:flex-start;margin:0;opacity:.6}
-.go{display:flex;flex-wrap:wrap;gap:8px}
-.go a{font-size:15px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;background:#141414;color:#fff}
-.go a:hover{background:var(--hue,#141414);color:#141414;box-shadow:inset 0 0 0 1.5px #141414}
+.card .go{display:flex;flex-wrap:wrap;gap:8px}
+.card .go a{font-size:15px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;background:#141414;color:#fff}
+.card .go a:hover{background:var(--hue,#141414);color:#141414;box-shadow:inset 0 0 0 1.5px #141414}
 .group{display:flex;flex-direction:column;gap:6px}
-.group h2{font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin:0;opacity:.6}
+.group h3{font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin:0;opacity:.6}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{font-size:14px;padding:4px 11px;border-radius:999px;border:1.5px solid #141414}
 .chip:hover{background:var(--c,#eee)}
@@ -124,22 +146,33 @@ body.listing .ico .g{display:block}
 .sheet{position:absolute;inset:0;z-index:5;background:#fff;color:#141414;overflow:auto;
   padding:calc(96px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .sheet .inner{max-width:780px;margin:0 auto}
-.sheet h2{font-family:var(--serif);font-weight:400;font-size:40px;margin:0 0 4px}
-.sheet p{opacity:.65;margin:0 0 22px;font-size:15px}
+.js .sheet:not(.on){display:none}
+html:not(.js) .tools{display:none}
+.sheet::before{content:"";display:block;position:sticky;top:calc(-96px - env(safe-area-inset-top,0px));z-index:1;height:calc(92px + env(safe-area-inset-top,0px));margin:calc(-96px - env(safe-area-inset-top,0px)) calc(-1*max(16px,env(safe-area-inset-right,0px))) 4px calc(-1*max(16px,env(safe-area-inset-left,0px)));background:linear-gradient(#fff 88%,#fff0);pointer-events:none}
+.sheet h2,.sheet h3{margin:0;font:inherit}
+.sheet h3{display:inline-block}
+.sheet .lede{font-size:17px;line-height:1.5;max-width:60ch;margin:0 0 28px}
 .sheet ul{list-style:none;margin:0;padding-left:14px;border-left:1.5px solid #14141433}
-.sheet>.inner>ul{padding-left:0;border:0;columns:2 300px;column-gap:40px}
-.sheet>.inner>ul>li{break-inside:avoid;margin-bottom:20px}
+.sheet .tree{padding-left:0;border:0;columns:2 300px;column-gap:40px}
+.sheet .tree>li{break-inside:avoid;margin:0 0 20px}
 .sheet li{margin:3px 0}
-.sheet li button{font-size:15.5px;text-align:left;padding:2px 0}
+.sheet li button,.sheet li .lb{display:inline-block;font-size:15.5px;text-align:left;padding:2px 0}
 .sheet li button:hover{text-decoration:underline}
-.sheet>.inner>ul>li>button{font-family:var(--serif);font-size:24px}
-.sheet>.inner>ul>li>button::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--c);border:1.5px solid #141414;margin-right:.35em}
-.sheet .s{font-family:var(--mono);font-size:9px;opacity:.55;margin-left:6px;text-transform:uppercase}
+.tree>li>h2>button,.tree>li>h2>.lb{font-family:var(--serif);font-size:24px}
+.tree>li>h2>button::before,.tree>li>h2>.lb::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--c);border:1.5px solid #141414;margin-right:.35em}
+.sheet .m{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;opacity:.65;margin:0 0 2px;line-height:1.6}
+.sheet .d{font-size:14px;line-height:1.45;opacity:.85;max-width:56ch;margin:0 0 3px}
+.sheet .go{font-size:13px;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.sheet .go a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sheet .go .h{font-family:var(--mono);font-weight:400;font-size:11px;opacity:.65}
+.sheet .s{font-family:var(--mono);font-size:9px;opacity:.65;margin-left:6px;text-transform:uppercase}
+.sheet li button.s{font-size:9px;padding:2px 0}
+.folded{display:none}
 .close{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:6;color:#141414}
 
 @media (max-width:640px){
   .card{max-height:40%;padding:13px 15px 15px;gap:8px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-  .card h1{font-size:26px}
+  .card .ttl{font-size:26px}
   .desc{font-size:15px}
   .tag,.links span{display:none}
   .id{display:grid;gap:0}
@@ -152,28 +185,506 @@ body.listing .ico .g{display:block}
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="A sphere of connected nodes covering Jean-Paul Wilson's work, builds, videos, running, places, family and education. Drag to turn it. The list button gives a text version."></canvas>
-
-<div class="bar">
-  <div class="id"><button class="me" id="me" type="button" title="About JP">Jean-Paul Wilson</button>
+<header class="bar">
+  <div class="id"><h1 class="who"><button class="me" id="me" type="button" title="About JP">Jean-Paul Wilson</button></h1>
   <nav class="links" aria-label="Profiles">
-    <a href="https://github.com/jpwilson" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
-    <a href="https://www.linkedin.com/in/jeanpaulwilson/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+    <a href="https://github.com/jpwilson" target="_blank" rel="me noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+    <a href="https://www.linkedin.com/in/jeanpaulwilson/" target="_blank" rel="me noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
   </nav></div>
   <div class="tools">
     <div class="find" id="find" hidden><input id="q" type="search" placeholder="Find anything" autocomplete="off" aria-label="Find a node"><ul id="hits" hidden></ul></div>
     <button class="ico" id="findBtn" type="button" title="Find (press /)" aria-label="Find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2 20 20"/></svg></button>
-    <button class="ico" id="listBtn" type="button" title="Show everything as a list" aria-label="Show everything as a list"><svg class="l" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></svg><svg class="g" viewBox="0 0 24 24"><path d="M7.6 8.2 16 6.6M7 9.4l4 7.2M17.4 8.2l-4.2 8.2"/><circle cx="5.8" cy="7.6" r="2.3"/><circle cx="18.2" cy="6" r="2.3"/><circle cx="12" cy="18" r="2.3"/></svg></button>
+    <button class="ico" id="listBtn" type="button" aria-controls="sheet" aria-expanded="false" title="Show everything as a list" aria-label="Show everything as a list"><svg class="l" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></svg><svg class="g" viewBox="0 0 24 24"><path d="M7.6 8.2 16 6.6M7 9.4l4 7.2M17.4 8.2l-4.2 8.2"/><circle cx="5.8" cy="7.6" r="2.3"/><circle cx="18.2" cy="6" r="2.3"/><circle cx="12" cy="18" r="2.3"/></svg></button>
     <button class="ico" id="resetBtn" type="button" title="New shape" aria-label="Start over in a new shape"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V9h4.5"/></svg></button>
   </div>
-</div>
+</header>
 
+<main>
+<canvas id="c" tabindex="0" aria-label="A sphere of connected nodes covering Jean-Paul Wilson's work, builds, videos, running, places, family and education. Drag to turn it. The list button gives a text version."></canvas>
 <aside class="card" id="card" aria-live="polite" hidden></aside>
 <div class="hint" id="hint" hidden></div>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="inner"><ul id="tree"></ul></div>
+<div class="sheet" id="sheet" tabindex="-1" aria-label="Everything about Jean-Paul Wilson, as text">
+<!-- text:begin generated by _tools/build.mjs from DATA; do not edit by hand -->
+<div class="inner" id="text" data-sum="0e65478f">
+<p class="lede">Jean-Paul (JP) Wilson is Lead AI Engineer at Nerdy and lives in Edmond, Oklahoma. A mechanical engineer turned software engineer, he has shipped software for 15+ years, founded the EV marketplace EVLineup, and runs marathons (best 2:42).</p>
+<ul class="tree" id="tree">
+<li style="--c:var(--h1)"><h2><span class="lb">Work</span></h2>
+<p class="d">15+ years of shipping software, most recently AI products. Eight stops, newest first.</p>
+<ul>
+<li><h3><span class="lb">Nerdy</span></h3>
+<p class="m">Lead AI Engineer · 2026 to now</p>
+<p class="d">Reports to the CEO. Sets the technical direction for the company’s move to AI-first and builds AI tutoring products such as Conversation Club and AI avatar tutors.</p>
+</li>
+<li><h3><span class="lb">Gauntlet AI</span></h3>
+<p class="m">AI Engineer · Jan to Mar 2026</p>
+<p class="d">Ten-week full-time intensive in Austin. Shipped about 20 AI systems against a target of 6, then got recruited to Nerdy.</p>
+<p class="go"><a href="https://jpwilson.github.io/gauntlet-portfolio/" target="_blank" rel="noopener">See the portfolio<span class="h"> jpwilson.github.io</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">EVLineup</span></h3>
+<p class="m">Founder &amp; CTO · 2023 to 2025</p>
+<p class="d">Founded and built an EV marketplace solo: product, engineering, dealer sales and go-to-market.</p>
+</li>
+<li><h3><span class="lb">VillageMD</span></h3>
+<p class="m">Lead Software Engineer · 2021 to 2023</p>
+<p class="d">Managed 8 engineers while coding daily. Patient scheduling features drove tens of thousands of new appointments.</p>
+</li>
+<li><h3><span class="lb">C.H. Robinson</span></h3>
+<p class="m">Lead Software Engineer · 2020 to 2021</p>
+<p class="d">Automation Lab. Built automation for delivery, payment and invoicing that saved several thousand FTE hours.</p>
+</li>
+<li><h3><span class="lb">First Stop Health</span></h3>
+<p class="m">Senior Developer · 2019 to 2020</p>
+<p class="d">Telehealth. Migrated APIs for the mobile team and shipped features for a suite used by hundreds of companies.</p>
+</li>
+<li><h3><span class="lb">Contract work</span></h3>
+<p class="m">Software Engineer · 2017 to 2019</p>
+<p class="d">Data pipelines for solar plant telemetry, feeding ML image classifiers that measured the effect of maintenance.</p>
+</li>
+<li><h3><span class="lb">Eskom</span></h3>
+<p class="m">Engineer &amp; Developer · 2008 to 2017</p>
+<p class="d">Started as a mechanical engineer and designed a wellhead system that saved about $5M in equipment. Then built web apps for research teams.</p>
+</li>
+</ul>
+</li>
+<li style="--c:var(--h2)"><h2><span class="lb">Projects</span></h2>
+<p class="d">Things JP built and shipped on his own. Most are live.</p>
+<ul>
+<li><h3><span class="lb">NewsPlatform</span></h3>
+<p class="m">Publishing</p>
+<p class="d">A free, independent news publishing platform for writers and newsrooms.</p>
+<p class="go"><a href="https://www.newsplatform.org/" target="_blank" rel="noopener">Visit<span class="h"> newsplatform.org</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">EVLineup</span></h3>
+<p class="m">EV marketplace</p>
+<p class="d">Compare electric vehicles on specs, price, range and ratings.</p>
+<p class="go"><a href="https://www.evlineup.org" target="_blank" rel="noopener">Visit<span class="h"> evlineup.org</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">Bookmarker</span></h3>
+<p class="m">iPhone app</p>
+<p class="d">Saves links from Instagram, X, TikTok and YouTube and files them by topic automatically.</p>
+<p class="go"><a href="https://bookmarker.lol/app/" target="_blank" rel="noopener">Visit<span class="h"> bookmarker.lol</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">Our Family Socials</span></h3>
+<p class="m">Private social network</p>
+<p class="d">A private social platform for families, built because JP’s own family is spread across seven countries.</p>
+<p class="go"><a href="https://ourfamilysocials.com" target="_blank" rel="noopener">Visit<span class="h"> ourfamilysocials.com</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">Campaign Generator</span></h3>
+<p class="m">Marketing automation</p>
+<p class="d">Turns one product brief into a full marketing campaign, from strategy to video ads.</p>
+<p class="go"><a href="https://jpw-campaign-studio.vercel.app" target="_blank" rel="noopener">Open<span class="h"> jpw-campaign-studio.vercel.app</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">Pilot Practice</span></h3>
+<p class="m">Learning game</p>
+<p class="d">A game that teaches the FAA Private Pilot knowledge test.</p>
+<p class="go"><a href="https://pilot-in-command.vercel.app" target="_blank" rel="noopener">Play it<span class="h"> pilot-in-command.vercel.app</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">Data Annotation</span></h3>
+<p class="m">Training games</p>
+<p class="d">Specialized training and learning games for frontier AI labs.</p>
+<p class="go"><a href="https://jpw-ops.vercel.app" target="_blank" rel="noopener">Open<span class="h"> jpw-ops.vercel.app</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">Gauntlet projects</span></h3>
+<p class="m">About 20 AI systems</p>
+<p class="d">A few of the systems shipped in ten weeks at Gauntlet AI.</p>
+<p class="go"><a href="https://jpwilson.github.io/gauntlet-portfolio/" target="_blank" rel="noopener">Full portfolio<span class="h"> jpwilson.github.io</span> <span aria-hidden="true">↗</span></a></p>
+<ul>
+<li><span class="lb">LegacyLens</span>
+<p class="d">Search and Q&amp;A over legacy Fortran and COBOL code. 92% precision@5 across 1,400 routines.</p>
+<p class="go"><a href="https://github.com/jpwilson/legacylens" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">Agent-Folio</span>
+<p class="d">A financial agent with 11 tools and a 75-case adversarial eval suite that runs on every release.</p>
+<p class="go"><a href="https://github.com/jpwilson/agent-folio" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">AI Video Tutor</span>
+<p class="d">A real-time Socratic video tutor with a talking avatar and a sub-100ms first token.</p>
+<p class="go"><a href="https://github.com/jpwilson/nerdy-vid-tutor" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">SkyFi Verification</span>
+<p class="d">A business-verification platform that runs 7 checks into one weighted score.</p>
+<p class="go"><a href="https://github.com/jpwilson/skyfi-verif-int" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">AI GoFundMe</span>
+<p class="d">A giving agent built for a GoFundMe hiring event, with a trace for every decision.</p>
+<p class="go"><a href="https://github.com/jpwilson/gfm-v1" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li style="--c:var(--h3)"><h2><span class="lb">Videos</span></h2>
+<p class="d">Projects that are easier to watch than to read about.</p>
+<ul>
+<li><h3><span class="lb">2017 ML + CV self-driving</span></h3>
+<p class="d">Machine learning and computer vision projects from 2017.</p>
+<ul>
+<li><span class="lb">Lane Finding</span>
+<p class="m">Computer vision · 2017</p>
+<p class="d">Finds lane lines in dashcam video.</p>
+<p class="go"><a href="https://youtu.be/cHhb8OZeVXo" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">Vehicle Detection</span>
+<p class="m">Machine learning and computer vision · 2017</p>
+<p class="d">Detects and tracks other vehicles in dashcam video.</p>
+<p class="go"><a href="https://youtu.be/XZyl9q-_iPA" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+</li>
+</ul>
+</li>
+<li><h3><span class="lb">Home projects</span></h3>
+<p class="d">Building things at the house in Edmond.</p>
+<ul>
+<li><span class="lb">2025 home renovation</span>
+<p class="d">Five short videos from the renovation.</p>
+<ul>
+<li><span class="lb">Upstairs renovation</span>
+<p class="m">Two videos</p>
+<p class="go"><a href="https://youtube.com/shorts/3x6iUrUJaRY" target="_blank" rel="noopener">Watch part 1<span class="h"> youtube.com</span> <span aria-hidden="true">↗</span></a> <a href="https://youtube.com/shorts/CQWNSZOqwpI" target="_blank" rel="noopener">Watch part 2<span class="h"> youtube.com</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">Drainage</span>
+<p class="go"><a href="https://youtube.com/shorts/YdMMoq-g5Is" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">Synthetic turf</span>
+<p class="go"><a href="https://www.youtube.com/shorts/c24K6LuMNTE" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">Glass fence</span>
+<p class="go"><a href="https://youtube.com/shorts/539f3rK4k9Q" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li style="--c:var(--h4)"><h2><span class="lb">Running</span></h2>
+<p class="m">Marathon best 2:42</p>
+<p class="d">Building toward the Comrades Marathon.</p>
+<ul>
+<li><h3><span class="lb">Strava</span></h3>
+<p class="d">Every run, logged.</p>
+<p class="go"><a href="https://www.strava.com/athletes/3441493" target="_blank" rel="noopener">Follow on Strava <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><h3><span class="lb">Races</span></h3>
+<p class="d">What is coming up and what is done.</p>
+<ul>
+<li><span class="lb">Upcoming</span>
+<ul>
+<li><span class="lb">The Woodlands Marathon</span>
+<p class="m">The Woodlands, Texas · Saturday, February 27, 2027</p>
+<p class="d">Just north of Houston. Entered.</p>
+<p class="go"><a href="https://www.thewoodlandsmarathon.com" target="_blank" rel="noopener">Race site<span class="h"> thewoodlandsmarathon.com</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">Comrades Marathon 100</span>
+<p class="m">South Africa · Sunday, June 13, 2027</p>
+<p class="d">The 100th running, about 90 km from Pietermaritzburg to Durban. The goal is a silver medal.</p>
+<p class="go"><a href="https://www.comrades.com" target="_blank" rel="noopener">Race site<span class="h"> comrades.com</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+</ul>
+</li>
+<li><span class="lb">Past</span>
+<ul>
+<li><span class="lb">Route 66 Marathon</span>
+<p class="m">Tulsa, Oklahoma · Sunday, November 22, 2026</p>
+<p class="go"><a href="https://www.route66marathon.com" target="_blank" rel="noopener">Race site<span class="h"> route66marathon.com</span> <span aria-hidden="true">↗</span></a></p>
+</li>
+<li><span class="lb">New York City Marathon</span>
+</li>
+<li><span class="lb">OKC half marathon</span>
+</li>
+<li><span class="lb">Tulsa half marathon</span>
+</li>
+<li><span class="lb">Champaign races</span>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li style="--c:var(--h5)"><h2><span class="lb">Earth</span></h2>
+<p class="d">Homes and journeys.</p>
+<ul>
+<li><h3><span class="lb">Lived</span></h3>
+<p class="d">Places I’ve called home.</p>
+<ul>
+<li><span class="lb">Africa</span>
+<ul>
+<li><span class="lb">South Africa</span>
+<p class="d">Where JP grew up, studied and started his career.</p>
+<ul>
+<li><span class="lb">Gauteng</span>
+<ul>
+<li><span class="lb">Johannesburg</span>
+<p class="m">Lived here</p>
+<p class="d">Studied engineering at Wits and worked at Eskom.</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="lb">North America</span>
+<ul>
+<li><span class="lb">United States</span>
+<ul>
+<li><span class="lb">Illinois</span>
+<ul>
+<li><span class="lb">Champaign</span>
+<p class="m">Lived here</p>
+<p class="d">First stop in the United States.</p>
+</li>
+<li><span class="lb">Chicago</span>
+<p class="m">Lived here</p>
+<p class="d">First Stop Health, C.H. Robinson and VillageMD.</p>
+</li>
+</ul>
+</li>
+<li><span class="lb">Oklahoma</span>
+<ul>
+<li><span class="lb">Edmond</span>
+<p class="m">Home</p>
+<p class="d">Home base, just north of Oklahoma City.</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><h3><span class="lb">Visited</span></h3>
+<p class="d">Trips, oldest first.</p>
+<ul>
+<li><span class="lb">1998 · United States</span>
+<p class="m">1998</p>
+<p class="d">Oklahoma, Missouri and Dallas.</p>
+<ul>
+<li><span class="lb">Oklahoma</span>
+</li>
+<li><span class="lb">Missouri</span>
+</li>
+<li><span class="lb">Dallas</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">2001 · Switzerland</span>
+<p class="m">May and June 2001</p>
+</li>
+<li><span class="lb">2007 · Thailand</span>
+<p class="m">December 2007</p>
+</li>
+<li><span class="lb">2008 · Mozambique</span>
+<p class="m">2008</p>
+<ul>
+<li><span class="lb">Xai-Xai</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">2011 · Argentina</span>
+<p class="m">September 2011</p>
+<p class="d">From the falls in the north to the glaciers in the south.</p>
+<ul>
+<li><span class="lb">Buenos Aires</span>
+</li>
+<li><span class="lb">Iguazú Falls</span>
+</li>
+<li><span class="lb">Mendoza</span>
+</li>
+<li><span class="lb">El Chaltén</span>
+</li>
+<li><span class="lb">Perito Moreno Glacier</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">2014 · United States</span>
+<p class="m">October 2014</p>
+<p class="d">Texas first, then Oklahoma.</p>
+<ul>
+<li><span class="lb">Texas</span>
+<ul>
+<li><span class="lb">Austin</span>
+</li>
+<li><span class="lb">Dallas</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">Oklahoma</span>
+<ul>
+<li><span class="lb">Oklahoma City</span>
+</li>
+<li><span class="lb">Edmond</span>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="lb">2015 · Abu Dhabi and India</span>
+<p class="m">2015</p>
+<p class="d">Honeymoon.</p>
+<ul>
+<li><span class="lb">Abu Dhabi</span>
+</li>
+<li><span class="lb">India</span>
+<ul>
+<li><span class="lb">Agra</span>
+<ul>
+<li><span class="lb">Agra Fort</span>
+</li>
+<li><span class="lb">Taj Mahal</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">Goa</span>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="lb">2016 · Canada</span>
+<p class="m">September 2016</p>
+<p class="d">Toronto, Niagara Falls and time in Burlington.</p>
+<ul>
+<li><span class="lb">Toronto</span>
+</li>
+<li><span class="lb">Niagara Falls</span>
+<p class="m">Ontario, Canada</p>
+</li>
+<li><span class="lb">Burlington</span>
+<p class="m">Ontario, Canada</p>
+<ul>
+<li><span class="lb">Brant Street Pier</span>
+<p class="m">Burlington Pier · Burlington, Ontario</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span class="lb">2016 · United States</span>
+<p class="m">2016 · California</p>
+<p class="d">Down Highway 1, from San Francisco to Southern California.</p>
+<ul>
+<li><span class="lb">San Francisco</span>
+</li>
+<li><span class="lb">Santa Barbara</span>
+</li>
+<li><span class="lb">Los Angeles</span>
+</li>
+<li><span class="lb">Irvine</span>
+</li>
+<li><span class="lb">Orange County</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">2024 · United Kingdom</span>
+<p class="m">May 2024</p>
+<p class="d">Time in England, before heading to Switzerland.</p>
+<ul>
+<li><span class="lb">Cranleigh</span>
+</li>
+<li><span class="lb">Guildford</span>
+</li>
+<li><span class="lb">Chilworth</span>
+</li>
+<li><span class="lb">London</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">2024 · Switzerland</span>
+<p class="m">May 2024</p>
+<p class="d">Stayed in Lauterbrunnen, explored the mountains and spent time in Zurich.</p>
+<ul>
+<li><span class="lb">Lauterbrunnen</span>
+<p class="d">Our base for the trip.</p>
+</li>
+<li><span class="lb">Grindelwald</span>
+</li>
+<li><span class="lb">Interlaken</span>
+</li>
+<li><span class="lb">Zurich</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">2025 · Caribbean cruise</span>
+<p class="m">January 2025</p>
+<p class="d">Seven nights on Harmony of the Seas, out of Galveston and back.</p>
+<ul>
+<li><span class="lb">Galveston</span>
+</li>
+<li><span class="lb">Roatán, Honduras</span>
+</li>
+<li><span class="lb">Costa Maya, Mexico</span>
+</li>
+<li><span class="lb">Cozumel, Mexico</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">South Africa, many times</span>
+<p class="d">Back home, again and again.</p>
+<ul>
+<li><span class="lb">Johannesburg</span>
+<p class="d">Several times.</p>
+</li>
+<li><span class="lb">Cape Town</span>
+</li>
+</ul>
+</li>
+<li><span class="lb">More United States</span>
+<p class="m">Other visits</p>
+<ul>
+<li><span class="lb">Chicago</span>
+</li>
+<li><span class="lb">Denver</span>
+</li>
+<li><span class="lb">New York</span>
+<ul>
+<li><span class="lb">Manhattan</span>
+</li>
+<li><span class="lb">Brooklyn</span>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li style="--c:var(--h6)"><h2><span class="lb">Family</span></h2>
+<p class="d">Five of us in Edmond, and the rest of the family spread across six other countries.</p>
+<ul>
+<li><h3><span class="lb">Home</span></h3></li>
+<li><h3><span class="lb">Mother</span></h3></li>
+<li><h3><span class="lb">Brother</span></h3></li>
+<li><h3><span class="lb">Brother</span></h3></li>
+<li><h3><span class="lb">Sister</span></h3></li>
+<li><h3><span class="lb">Brother</span></h3></li>
+<li><h3><span class="lb">Father</span></h3></li>
+<li><h3><span class="lb">Brother-in-law</span></h3></li>
+<li><h3><span class="lb">Sister-in-law</span></h3></li>
+<li><h3><span class="lb">Brother-in-law</span></h3></li>
+</ul>
+</li>
+<li style="--c:var(--h7)"><h2><span class="lb">Education</span></h2>
+<p class="d">Engineering first, software second.</p>
+<ul>
+<li><h3><span class="lb">Wits University</span></h3>
+<p class="m">MSc 2014 · BSc 2008</p>
+<p class="d">University of the Witwatersrand, Johannesburg. Master’s and bachelor’s degrees in mechanical engineering.</p>
+</li>
+<li><h3><span class="lb">Udacity</span></h3>
+<p class="m">2016 and 2017</p>
+<p class="d">Full Stack Web Developer and Self-Driving Car nanodegrees.</p>
+</li>
+</ul>
+</li>
+</ul>
 </div>
+<!-- text:end -->
+</div>
+</main>
 
 <script src="globe.js"></script>
 <script src="trip-map.js"></script>
@@ -185,13 +696,14 @@ body.listing .ico .g{display:block}
 <script src="run.js?v=2"></script>
 <script>
 /* ---------- data ---------- */
+/* After editing anything in this section, run: node _tools/build.mjs  (it rewrites the text copy inside this file and llms.txt). Commit them together. Keep this section self-contained: the build runs it on its own. */
 /* s:1 marks a placeholder that the public build hides. seq:1 means the children are in time order and get chained together. */
 const N=(id,label,o,kids)=>Object.assign({id,label,kids:kids||[]},o||{});
 const YT=u=>[{t:'Watch on YouTube',u}], GH=r=>[{t:'Code on GitHub',u:'https://github.com/jpwilson/'+r}];
-const DATA=N('jp','Jean-Paul Wilson',{d:'Lead AI Engineer at Nerdy. Mechanical engineer turned software engineer, founder, marathon runner, dad of three.',meta:'Edmond, Oklahoma'},[
+const DATA=N('jp','Jean-Paul Wilson',{bio:'Jean-Paul (JP) Wilson is Lead AI Engineer at Nerdy and lives in Edmond, Oklahoma. A mechanical engineer turned software engineer, he has shipped software for 15+ years, founded the EV marketplace EVLineup, and runs marathons (best 2:42).',d:'Lead AI Engineer at Nerdy. Mechanical engineer turned software engineer, founder, marathon runner, dad of three.',meta:'Edmond, Oklahoma'},[
   N('work','Work',{seq:1,d:'15+ years of shipping software, most recently AI products. Eight stops, newest first.'},[
     N('nerdy','Nerdy',{meta:'Lead AI Engineer · 2026 to now',d:'Reports to the CEO. Sets the technical direction for the company’s move to AI-first and builds AI tutoring products such as Conversation Club and AI avatar tutors.'}),
-    N('gauntlet','Gauntlet AI',{meta:'AI Engineer · Jan to Mar 2026',d:'Ten-week full-time intensive in Austin. Shipped about 20 AI systems against a target of 6, then got recruited to Nerdy.',links:[{t:'See the portfolio',u:'https://jpwilson.github.io/gauntlet-portfolio'}]}),
+    N('gauntlet','Gauntlet AI',{meta:'AI Engineer · Jan to Mar 2026',d:'Ten-week full-time intensive in Austin. Shipped about 20 AI systems against a target of 6, then got recruited to Nerdy.',links:[{t:'See the portfolio',u:'https://jpwilson.github.io/gauntlet-portfolio/'}]}),
     N('evl-work','EVLineup',{meta:'Founder & CTO · 2023 to 2025',d:'Founded and built an EV marketplace solo: product, engineering, dealer sales and go-to-market.'}),
     N('villagemd','VillageMD',{meta:'Lead Software Engineer · 2021 to 2023',d:'Managed 8 engineers while coding daily. Patient scheduling features drove tens of thousands of new appointments.'}),
     N('chr','C.H. Robinson',{meta:'Lead Software Engineer · 2020 to 2021',d:'Automation Lab. Built automation for delivery, payment and invoicing that saved several thousand FTE hours.'}),
@@ -207,7 +719,7 @@ const DATA=N('jp','Jean-Paul Wilson',{d:'Lead AI Engineer at Nerdy. Mechanical e
     N('studio','Campaign Generator',{meta:'Marketing automation',d:'Turns one product brief into a full marketing campaign, from strategy to video ads.',links:[{t:'Open',u:'https://jpw-campaign-studio.vercel.app'}]}),
     N('pic','Pilot Practice',{meta:'Learning game',d:'A game that teaches the FAA Private Pilot knowledge test.',links:[{t:'Play it',u:'https://pilot-in-command.vercel.app'}]}),
     N('ops','Data Annotation',{meta:'Training games',d:'Specialized training and learning games for frontier AI labs.',links:[{t:'Open',u:'https://jpw-ops.vercel.app'}]}),
-    N('gportfolio','Gauntlet projects',{fold:1,meta:'About 20 AI systems',d:'A few of the systems shipped in ten weeks at Gauntlet AI.',links:[{t:'Full portfolio',u:'https://jpwilson.github.io/gauntlet-portfolio'}]},[
+    N('gportfolio','Gauntlet projects',{fold:1,meta:'About 20 AI systems',d:'A few of the systems shipped in ten weeks at Gauntlet AI.',links:[{t:'Full portfolio',u:'https://jpwilson.github.io/gauntlet-portfolio/'}]},[
       N('legacylens','LegacyLens',{d:'Search and Q&A over legacy Fortran and COBOL code. 92% precision@5 across 1,400 routines.',links:GH('legacylens')}),
       N('agentfolio','Agent-Folio',{d:'A financial agent with 11 tools and a 75-case adversarial eval suite that runs on every release.',links:GH('agent-folio')}),
       N('vidtutor','AI Video Tutor',{d:'A real-time Socratic video tutor with a talking avatar and a sub-100ms first token.',links:GH('nerdy-vid-tutor')}),
@@ -233,9 +745,9 @@ const DATA=N('jp','Jean-Paul Wilson',{d:'Lead AI Engineer at Nerdy. Mechanical e
     N('strava','Strava',{d:'Every run, logged.',links:[{t:'Follow on Strava',u:'https://www.strava.com/athletes/3441493'}]}),
     N('races','Races',{d:'What is coming up and what is done.'},[
       N('upcoming','Upcoming',{seq:1},[
-        N('tulsa','Route 66 Marathon',{meta:'Tulsa, Oklahoma · Sunday, November 22, 2026',d:'A build-up race on easy mileage only. The aim is to break 3:30.',links:[{t:'Race site',u:'https://www.route66marathon.com'}]}),
-        N('woodlands','The Woodlands Marathon',{meta:'The Woodlands, Texas · Saturday, February 27, 2027',d:'Just north of Houston. Entered.',links:[{t:'Race site',u:'https://www.thewoodlandsmarathon.com'}]}),
-        N('comrades','Comrades Marathon 100',{meta:'South Africa · Sunday, June 13, 2027',d:'The 100th running, about 90 km from Pietermaritzburg to Durban. The goal is a silver medal.',links:[{t:'Race site',u:'https://www.comrades.com'}]}),
+        N('tulsa','Route 66 Marathon',{when:'2026-11-22',meta:'Tulsa, Oklahoma · Sunday, November 22, 2026',d:'A build-up race on easy mileage only. The aim is to break 3:30.',links:[{t:'Race site',u:'https://www.route66marathon.com'}]}),
+        N('woodlands','The Woodlands Marathon',{when:'2027-02-27',meta:'The Woodlands, Texas · Saturday, February 27, 2027',d:'Just north of Houston. Entered.',links:[{t:'Race site',u:'https://www.thewoodlandsmarathon.com'}]}),
+        N('comrades','Comrades Marathon 100',{when:'2027-06-13',meta:'South Africa · Sunday, June 13, 2027',d:'The 100th running, about 90 km from Pietermaritzburg to Durban. The goal is a silver medal.',links:[{t:'Race site',u:'https://www.comrades.com'}]}),
       ]),
       N('past','Past',{},[
         N('nyc','New York City Marathon',{}),
@@ -282,7 +794,7 @@ const DATA=N('jp','Jean-Paul Wilson',{d:'Lead AI Engineer at Nerdy. Mechanical e
         N('v-chicago','Chicago'),N('v-denver','Denver'),N('v-new-york','New York',{},[N('v-manhattan','Manhattan'),N('v-brooklyn','Brooklyn')])]),
     ]),
   ]),
-  N('family','Family',{d:'Five of us in Edmond, and the rest of the family spread across six other countries.'},[
+  N('family','Family',{quiet:1,d:'Five of us in Edmond, and the rest of the family spread across six other countries.'},[
     N('home5','Home',{meta:'Edmond, Oklahoma, USA',d:'Me, my wife and three daughters.'}),
     N('f-mom','Mother',{meta:'Cranleigh, England'}),
     N('f-bro-dublin','Brother',{meta:'Dublin, Ireland'}),
@@ -303,6 +815,51 @@ const CROSS=[['nerdy','edmond'],['gauntlet','gportfolio'],['evl-work','evl'],['v
   ['solar','champaign'],['eskom','jhb'],['wits','jhb'],['ofs','family'],['f-sil-jhb','jhb'],['reno','edmond'],['home5','edmond'],
   ['pic','ops'],['vidtutor','nerdy'],['comrades','tza'],['jhb','v-jhb']];
 
+// Races date themselves: a race with when:'YYYY-MM-DD' counts as past from 36 hours after the start of its day in UTC, so it never flips early in any time zone.
+// Once past it moves from Upcoming to the front of Past and shows its done text (or nothing). settle() applies this to the tree once; kidsAt and descAt give the same answer before and after.
+const findNode=(n,id)=>n.id===id?n:n.kids.reduce((f,k)=>f||findNode(k,id),null);
+const UPCOMING=findNode(DATA,'upcoming');
+const raceDone=(n,now)=>!!n.when&&Date.parse(n.when+'T00:00:00Z')+1296e5<now;
+function kidsAt(n,now){
+  if(!UPCOMING)return n.kids;
+  const ahead=UPCOMING.kids.filter(k=>!raceDone(k,now));
+  if(n===UPCOMING)return ahead;
+  if(n.id==='past')return UPCOMING.kids.filter(k=>raceDone(k,now)).sort((a,b)=>b.when.localeCompare(a.when)).concat(n.kids);
+  if(n.id==='races'&&!ahead.length)return n.kids.filter(k=>k!==UPCOMING);
+  return n.kids;
+}
+const descAt=(n,now)=>raceDone(n,now)?n.done||'':n.d;
+function settle(root,now){
+  const P=findNode(root,'past'),R=findNode(root,'races'),moved=UPCOMING?UPCOMING.kids.filter(k=>raceDone(k,now)):[];
+  const up=UPCOMING&&kidsAt(UPCOMING,now),past=P&&kidsAt(P,now),races=R&&kidsAt(R,now);
+  if(UPCOMING)UPCOMING.kids=up;if(P)P.kids=past;if(R)R.kids=races;
+  moved.forEach(k=>{k.d=descAt(k,now)});
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// The text version of the whole site: the list view, and (static, without buttons) the copy written into this file for search engines and readers without JavaScript.
+function textHTML(root,live,now){
+  const ST={home:'Home',lived:'Lived here'};
+  const link=l=>{const m=/^https:\/\/([^/?#:]+)/.exec(l.u);if(!m)return'';const host=m[1].replace(/^www\./,''),named=l.t.toLowerCase().replace(/\s+/g,'').includes(host.split('.')[0]);
+    return`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}${named?'':`<span class="h"> ${esc(host)}</span>`} <span aria-hidden="true">↗</span></a>`};
+  const item=(n,depth,hue,quiet)=>{
+    const t=esc(n.title||n.label),lab=live?`<button type="button" data-go="${esc(n.id)}">${t}</button>`:`<span class="lb">${t}</span>`;
+    const head=depth===1?`<h2>${lab}</h2>`:depth===2?`<h3>${lab}</h3>`:lab;
+    const open=`<li${depth===1?` style="--c:var(--h${hue})"`:''}>`;
+    if(quiet)return`${open}${head}</li>\n`;
+    const kids=kidsAt(n,now).filter(k=>!k.s),fold=live&&n.fold&&kids.length;
+    let h=open+head+(fold?` <button type="button" class="s" data-fold aria-expanded="false">${kids.length} more</button>`:'')+'\n';
+    const meta=[ST[n.st],n.meta].filter(Boolean).join(' · '),d=descAt(n,now),links=(n.links||[]).map(link).filter(Boolean);
+    if(meta)h+=`<p class="m">${esc(meta)}</p>\n`;
+    if(d)h+=`<p class="d">${esc(d)}</p>\n`;
+    if(links.length)h+=`<p class="go">${links.join(' ')}</p>\n`;
+    if(kids.length)h+=`<ul${fold?' class="folded"':''}>\n${kids.map(k=>item(k,depth+1,hue,!!n.quiet)).join('')}</ul>\n`;
+    return h+'</li>\n';
+  };
+  return`\n<p class="lede">${esc(root.bio)}</p>\n<ul class="tree" id="tree">\n${kidsAt(root,now).filter(k=>!k.s).map((b,i)=>item(b,1,i%7+1,false)).join('')}</ul>\n`;
+}
+// FNV-1a, 32 bits, as 8 hex digits: the page compares it with data-sum on #text to notice a stale copy.
+const textSum=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
+
 /* ---------- vectors ---------- */
 // the module files (fx, glue, antics, shapes, looks, run) register into JPX; every use is guarded, so a missing one only loses its own part
 const JPX=window.JPX||{fx:{},glue:{},ant:{},shapes:[],looks:{}},QS=new URLSearchParams(location.search);
@@ -316,6 +873,7 @@ const axisAngle=(ax,g)=>{const[x,y,z]=ax,c=cos(g),s=sin(g),t=1-c;return[t*x*x+c,
 const ortho=m=>{const a=norm([m[0],m[1],m[2]]);let b=[m[3],m[4],m[5]];const d=dot(a,b);b=norm([b[0]-a[0]*d,b[1]-a[1]*d,b[2]-a[2]*d]);const c=cross(a,b);return[...a,...b,...c]};
 
 /* ---------- model ---------- */
+const NOW=Date.now(),TEXT_SUM=textSum(textHTML(DATA,0,NOW));settle(DATA,NOW);const TEXT_LIVE=textHTML(DATA,1,NOW);
 if(window.HIDE_SAMPLES)(function prune(n){n.kids=n.kids.filter(k=>!k.s);n.kids.forEach(prune)})(DATA);
 const nodes=[],byId=Object.create(null);
 (function walk(n,parent,depth,branch){
@@ -541,7 +1099,6 @@ function clear(){
 function reset(){tuck(true);clear();Rm=R0();cam.uz=1;spin=[0,0];calm=0;setShape(shape+1);try{localStorage.setItem('jpw-shape',shape)}catch(e){}if(!reduce)for(const b of B)for(let i=0;i<3;i++)b.v[i]+=(random()-.5)*26}
 
 /* ---------- card ---------- */
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function earthStats(){const c=nodes.filter(n=>n.st),v=byId.visited;return `${c.length} homes · ${new Set(c.map(n=>chain(n)[4])).size} countries lived in · ${v?v.kids.length:0} trips`}
 function render(){
   const n=active;if(!n){card.hidden=true;return}
@@ -551,14 +1108,14 @@ function render(){
   let h=`<button class="x" type="button" data-close="1" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="tk" type="button" data-tuck="1" aria-label="Tuck the card away" title="Tuck away"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button>`;
   h+=`<div class="tab" aria-hidden="true">${esc(n.title||n.label)}</div>`;
   if(ch.length>1)h+=`<div class="crumbs">${ch.slice(0,-1).map(m=>`<button type="button" data-go="${m.id}">${esc(m.depth?m.label:'JP')}</button><span>/</span>`).join('')}</div>`;
-  h+=`<h1>${esc(n.title||n.label)}</h1>`;
+  h+=`<h2 class="ttl">${esc(n.title||n.label)}</h2>`;
   const st={home:'Home',lived:'Lived here'}[n.st],meta=[st,n.meta].filter(Boolean).join(' · ')||(n.stats?earthStats():'');
   if(meta)h+=`<p class="meta">${esc(meta)}</p>`;
   if(n.d)h+=`<p class="desc">${esc(n.d)}</p>`;
   if(n.s1)h+=`<p class="sample">Sample entry. Replace with the real thing.</p>`;
   if(n.links)h+=`<div class="go">${n.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}</div>`;
   const nb=[];if(n.parent&&n.depth>=2)nb.push([n.parent,'up']);if(n.prev)nb.push([n.prev,'seq']);if(n.next)nb.push([n.next,'seq']);n.kids.forEach(m=>nb.push([m,'']));n.links2.forEach(m=>nb.push([m,'cross']));
-  if(nb.length){h+=`<div class="group"><h2>Edges · degree ${nb.length}</h2><div class="chips">${nb.map(([m,k])=>`<button class="chip ${k}" type="button" data-go="${m.id}" style="--c:var(${hueOf(m)})"><i></i>${esc(m.label)}</button>`).join('')}</div>`;
+  if(nb.length){h+=`<div class="group"><h3>Edges · degree ${nb.length}</h3><div class="chips">${nb.map(([m,k])=>`<button class="chip ${k}" type="button" data-go="${m.id}" style="--c:var(${hueOf(m)})"><i></i>${esc(m.label)}</button>`).join('')}</div>`;
     const kinds=[nb.some(x=>x[1]==='up')&&'double: parent',nb.some(x=>x[1]==='seq')&&'dotted: before or after',nb.some(x=>!x[1])&&'solid: child',n.links2.length&&'dashed: cross edge'].filter(Boolean);
     if(kinds.length>1&&n.branch!==byId.earth)h+=`<p class="key">${kinds.join(' · ')}</p>`;h+=`</div>`}
   card.innerHTML=h;card.scrollTop=0;card.classList.toggle('tucked',tucked);
@@ -572,11 +1129,13 @@ card.addEventListener('click',e=>{
 
 /* ---------- header: list, find, new shape ---------- */
 const sheet=$('sheet');
-const li=n=>`<li style="--c:var(${hueVar(n)})"><button type="button" ${n.fold?`data-fold="1" aria-expanded="false"`:`data-go="${n.id}"`}>${esc(n.label)}${n.fold?` <span class="s">${n.kids.length} more</span>`:''}</button>${n.s1?'<span class="s">sample</span>':''}${n.kids.length?`<ul${n.fold?' hidden':''}>${n.kids.map(li).join('')}</ul>`:''}</li>`;
-$('tree').innerHTML=B.map(li).join('');
-function listing(on){sheet.hidden=!on;document.body.classList.toggle('listing',on);$('listBtn').setAttribute('aria-label',on?'Show the graph':'Show everything as a list');$('listBtn').title=on?'Graph':'List'}
-sheet.addEventListener('click',e=>{const f=e.target.closest('[data-fold]');if(f){const u=f.parentNode.querySelector('ul');u.hidden=!u.hidden;f.setAttribute('aria-expanded',String(!u.hidden));return}const b=e.target.closest('[data-go]');if(b){listing(false);go(byId[b.dataset.go])}});
-$('listBtn').onclick=()=>listing(sheet.hidden);
+// the list is the text version of the site; the copy written into this file must match DATA (node _tools/build.mjs rewrites it)
+if(TEXT_SUM!==$('text').dataset.sum&&(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.protocol==='file:'))console.error('The text copy in index.html is out of date. Run: node _tools/build.mjs');
+$('text').innerHTML=TEXT_LIVE;
+let listOpen=false;
+function listing(on){listOpen=on;sheet.classList.toggle('on',on);document.body.classList.toggle('listing',on);const lb=$('listBtn');lb.setAttribute('aria-label',on?'Show the graph':'Show everything as a list');lb.title=on?'Graph':'List';lb.setAttribute('aria-expanded',String(on))}
+sheet.addEventListener('click',e=>{const f=e.target.closest('[data-fold]');if(f){const u=f.closest('li').querySelector('ul'),on=u.classList.toggle('folded');f.setAttribute('aria-expanded',String(!on));return}const b=e.target.closest('[data-go]');if(b){listing(false);go(byId[b.dataset.go])}});
+$('listBtn').onclick=()=>listing(!listOpen);
 $('resetBtn').onclick=()=>{listing(false);reset()};
 $('me').onclick=()=>{const was=active===root&&!card.hidden&&!tucked;listing(false);reset();if(!was){tuck(false);go(root)}};
 const find=$('find'),q=$('q'),hits=$('hits');
@@ -593,9 +1152,9 @@ q.addEventListener('blur',()=>setTimeout(()=>{if(!find.contains(document.activeE
 hits.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(b)});
 addEventListener('keydown',e=>{
   if(e.target===q)return;
-  if(e.key==='Escape'){if(!sheet.hidden)listing(false);else clear();return}
+  if(e.key==='Escape'){if(listOpen)listing(false);else clear();return}
   if(e.key==='/'){e.preventDefault();openFind(true);return}
-  if(!sheet.hidden||!e.key.startsWith('Arrow'))return;
+  if(listOpen||!e.key.startsWith('Arrow'))return;
   e.preventDefault();const n=active&&active!==root?active:null;if(!n){go(B[0]);return}
   const sib=n.parent.kids,i=sib.indexOf(n);
   if(e.key==='ArrowLeft'){n.depth>1?go(n.parent):clear()}
@@ -641,8 +1200,8 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{hover=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomView(Math.exp(-e.deltaY*.0015));idle=0},{passive:false});
 // the calm count (see step): a press or a key starts it again, any pointer movement or wheel keeps it at least 3s from a shape change
-const settle=()=>{calm=min(calm,max(0,CALM-180))};
-addEventListener('pointermove',settle,{passive:true});addEventListener('wheel',settle,{passive:true});
+const hush=()=>{calm=min(calm,max(0,CALM-180))};
+addEventListener('pointermove',hush,{passive:true});addEventListener('wheel',hush,{passive:true});
 addEventListener('pointerdown',()=>{calm=0});addEventListener('keydown',()=>{calm=0});
 
 /* ---------- frame ---------- */
@@ -675,7 +1234,7 @@ function step(){
   if(antic&&(busy||focus!==antic.fo||t-antic.t0>antic.A.len))endAntic();
   if(!antic){if(nextAntic>0)nextAntic--;else if(!reduce&&!busy&&(idle>120||PLAY))startAntic(PLAY)}
   // left alone on the home view for CALM frames, with no antic due within a second, the string ties itself into another shape
-  if(!reduce&&!FIXED&&!focus&&!busy&&!flood&&!cardOpen()&&sheet.hidden&&find.hidden&&!document.hidden){if(++calm>=CALM&&!antic&&nextAntic>60)autoShape()}else calm=0;
+  if(!reduce&&!FIXED&&!focus&&!busy&&!flood&&!cardOpen()&&!listOpen&&find.hidden&&!document.hidden){if(++calm>=CALM&&!antic&&nextAntic>60)autoShape()}else calm=0;
   const AF=antic&&antic.A,af=antic?t-antic.t0:0;if(AF&&AF.fr)AF.fr(antic,af);
   for(const n of nodes){
     if(!n.depth)continue;
@@ -830,6 +1389,7 @@ addEventListener('hashchange',()=>{const n=hashNode();if(n)go(n);else if(!locati
 for(const f of ['400 40px Gloock','500 14px "Familjen Grotesk"','700 21px "Familjen Grotesk"','400 10px "Martian Mono"'])try{document.fonts.load(f)}catch(e){}
 try{document.fonts.load('700 46px "Familjen Grotesk"').then(()=>{favC='';fav(flood?flood.to:bgNow)},()=>{})}catch(e){}
 requestAnimationFrame(loop);
+window.JP_OK=1;
 </script>
 </body>
 </html>
